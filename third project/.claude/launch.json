@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "not-linkedin",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "C:\\Users\\chow7\\OneDrive\\Desktop\\not-linkedin", "run", "dev"],
+      "port": 3000
+    }
+  ]
+}

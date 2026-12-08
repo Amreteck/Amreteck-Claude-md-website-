@@ -39,7 +39,7 @@ After you replace the text, delete its `<span class="ph">…</span>` tag. The ma
 
 ## Links to Amreteck LLC
 
-The home and services pages link to https://www.amreteck.com for the AI Validation Drafting Agent. Once the new Amreteck LLC site (`../amreteck/`) is live, change those links to `https://www.amreteck.com/ai-agent.html`.
+The AI Agent menu and footer link, and the Validation Drafting Agent sections on the home and services pages, point to https://www.amreteck.com/ai-agent.html. That page is served by GitHub Pages from the repo `Amreteck/amreteck-site`, so it works only once GoDaddy DNS for amreteck.com points to GitHub (CNAME `www` → `amreteck.github.io`, A `@` → 185.199.108.153–111.153).
 
 ## Running it locally
 

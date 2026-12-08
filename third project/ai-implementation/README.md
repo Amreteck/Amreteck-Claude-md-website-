@@ -42,6 +42,8 @@ After you replace the text, delete its `<span class="ph">…</span>` tag. The ma
 
 The Amreteck LLC pharmaceutical consulting site is included in the `amreteck/` subfolder and served at https://www.aiimplementationbyamreteck.com/amreteck/. The AI Agent menu and footer link go to this site's own `ai-agent.html`, which is built from `amreteck/ai-agent.html` in this site's style, and each Amreteck page links back here with an "AI Implementation" footer link. The `amreteck/` pages are copied from the `Amreteck/amreteck-site` repo (and `../amreteck/`); when you change them there, copy them here too. The Amreteck contact form still uses `action="#"` and does not send yet.
 
+amreteck.com and www.amreteck.com reach these pages through GoDaddy forwarding: amreteck.com forwards (301) to https://www.aiimplementationbyamreteck.com/amreteck/, and a CNAME `www` → `@` makes www.amreteck.com follow the same forward. The amreteck.com MX (Outlook) records are unchanged.
+
 ## Running it locally
 
 Open `index.html` in a browser. Nothing needs to be installed.

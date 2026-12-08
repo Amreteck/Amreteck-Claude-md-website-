@@ -18,6 +18,12 @@
       "runtimeExecutable": "node",
       "runtimeArgs": ["C:\\Users\\chow7\\OneDrive\\Desktop\\AI Training Claude\\third project\\.claude\\serve.js", "C:\\Users\\chow7\\OneDrive\\Desktop\\AI Training Claude\\third project\\ai-implementation", "8001"],
       "port": 8001
+    },
+    {
+      "name": "brand-preview",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["C:\\Users\\chow7\\OneDrive\\Desktop\\AI Training Claude\\third project\\.claude\\serve.js", "C:\\Users\\chow7\\OneDrive\\Desktop\\AI Training Claude\\third project\\brand", "8002"],
+      "port": 8002
     }
   ]
 }

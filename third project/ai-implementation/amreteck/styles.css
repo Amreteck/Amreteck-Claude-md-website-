@@ -390,3 +390,16 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
   .hero { padding: 80px 0 100px; }
   .section { padding: 64px 0; }
 }
+
+/* ===== Logo ===== */
+.nav { height: 80px; }
+.logo img { display: block; height: 56px; width: auto; }
+.footer-logo img { display: block; height: 50px; width: auto; }
+.footer-inner { align-items: center; }
+@media (max-width: 640px) {
+  .nav { height: auto; }
+  .logo img { height: 48px; }
+}
+.cards > *, .about > *, .contact-inner > *, .feature-band > * { min-width: 0; }
+.contact-info a, .footer-contact a, h2, h3 { overflow-wrap: anywhere; }
+.ph { white-space: normal; }

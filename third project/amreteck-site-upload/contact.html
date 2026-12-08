@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Amreteck LLC</title>
+  <meta name="description" content="Contact Amreteck LLC to discuss pharmaceutical consulting support for your program.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo" aria-label="Amreteck home">Amreteck<span>LLC</span></a>
+      <nav aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="ai-agent.html">AI Agent</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html" class="btn btn-small active" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Contact</p>
+        <h1>Drop us a line</h1>
+        <p class="lead">Tell us about your program and what you need. We'll get back to you to set up a conversation.</p>
+      </div>
+    </section>
+
+    <section class="section contact">
+      <div class="container contact-inner">
+        <div>
+          <h2>Get in touch</h2>
+          <p>Use the form, or reach us directly using the details below.</p>
+          <ul class="contact-info">
+            <li><strong>Email:</strong> <a href="mailto:info@amreteck.com" class="text-link">info@amreteck.com</a></li>
+            <li><strong>Alternate email:</strong> <a href="mailto:amreteck@gmail.com" class="text-link">amreteck@gmail.com</a></li>
+            <li><strong>Phone:</strong> <a href="tel:+16789008537" class="text-link">(678) 900-8537</a></li>
+            <li><strong>Location:</strong> Flowery Branch, Georgia, USA</li>
+          </ul>
+        </div>
+
+        <!-- NOTE: action="#" means this form does not send anything yet. Connect it to a form service or backend before going live. -->
+        <form class="contact-form" action="#" method="post">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+
+          <label for="company">Company</label>
+          <input id="company" name="company" type="text" autocomplete="organization">
+
+          <label for="service">Service of interest</label>
+          <select id="service" name="service">
+            <option>Commissioning, Qualification &amp; Validation (CQV)</option>
+            <option>AI Validation Drafting Agent (demo request)</option>
+            <option>Regulatory Affairs &amp; Submissions</option>
+            <option>CMC &amp; Technical Operations</option>
+            <option>Quality &amp; GMP Compliance</option>
+            <option>Clinical Development Support</option>
+            <option>Pharmacovigilance &amp; Drug Safety</option>
+            <option>Due Diligence &amp; Strategy</option>
+            <option>Something else</option>
+          </select>
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Briefly describe your program and what you need help with"></textarea>
+
+          <button type="submit" class="btn">Send Message</button>
+          <p class="form-note">By sending this form you agree to our <a href="privacy.html" class="text-link">privacy policy</a>.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p>&copy; 2026 Amreteck LLC. All rights reserved.</p>
+        <p class="footer-contact"><a href="mailto:info@amreteck.com">info@amreteck.com</a> &middot; <a href="tel:+16789008537">(678) 900-8537</a> &middot; Flowery Branch, Georgia, USA</p>
+      </div>
+      <ul>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="ai-agent.html">AI Agent</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>

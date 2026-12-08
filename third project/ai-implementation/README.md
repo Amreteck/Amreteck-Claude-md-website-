@@ -39,7 +39,7 @@ After you replace the text, delete its `<span class="ph">…</span>` tag. The ma
 
 ## Links to Amreteck LLC
 
-The AI Agent menu and footer link, and the Validation Drafting Agent sections on the home and services pages, point to https://www.amreteck.com/ai-agent.html. That page is served by GitHub Pages from the repo `Amreteck/amreteck-site`, so it works only once GoDaddy DNS for amreteck.com points to GitHub (CNAME `www` → `amreteck.github.io`, A `@` → 185.199.108.153–111.153).
+The Amreteck LLC pharmaceutical consulting site is included in the `amreteck/` subfolder and served at https://www.aiimplementationbyamreteck.com/amreteck/. The AI Agent menu and footer link go to `amreteck/ai-agent.html`, and each Amreteck page links back here with an "AI Implementation" footer link. The `amreteck/` pages are copied from the `Amreteck/amreteck-site` repo (and `../amreteck/`); when you change them there, copy them here too. The Amreteck contact form still uses `action="#"` and does not send yet.
 
 ## Running it locally
 

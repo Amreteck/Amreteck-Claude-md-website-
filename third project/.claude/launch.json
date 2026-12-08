@@ -6,6 +6,18 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["--prefix", "C:\\Users\\chow7\\OneDrive\\Desktop\\not-linkedin", "run", "dev"],
       "port": 3000
+    },
+    {
+      "name": "amreteck-site",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["C:\\Users\\chow7\\AppData\\Local\\Temp\\claude\\s\\918430205044\\scratchpad\\serve.js", "C:\\Users\\chow7\\OneDrive\\Desktop\\AI Training Claude\\third project\\amreteck", "8000"],
+      "port": 8000
+    },
+    {
+      "name": "ai-implementation-site",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["C:\\Users\\chow7\\OneDrive\\Desktop\\AI Training Claude\\third project\\.claude\\serve.js", "C:\\Users\\chow7\\OneDrive\\Desktop\\AI Training Claude\\third project\\ai-implementation", "8001"],
+      "port": 8001
     }
   ]
 }

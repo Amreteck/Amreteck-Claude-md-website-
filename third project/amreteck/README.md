@@ -33,7 +33,6 @@ After you replace the text, delete its `<span class="ph">…</span>` tag. The ma
 - Service list and descriptions: confirm they match what Amreteck offers (`services.html`)
 - CQV deliverables and the systems you qualify, and check that the ASTM E2500 wording matches how you describe your approach (`services.html`)
 - AI agent: product name, supported document types, data-handling details, offerings and pricing, and any time-savings figures you can verify (`ai-agent.html`)
-- Email, phone, location and hours (`contact.html`, `privacy.html`)
 - Privacy policy text and date. Have it reviewed (`privacy.html`)
 
 ## Running it locally

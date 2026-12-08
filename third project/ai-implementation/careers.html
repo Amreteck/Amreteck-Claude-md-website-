@@ -115,8 +115,13 @@
           </ul>
         </div>
 
-        <!-- NOTE: action="#" means this form does not send anything yet. Connect it to a form service or backend before going live. -->
-        <form class="contact-form" action="#" method="post">
+        <!-- Sent through FormSubmit (formsubmit.co), which emails each submission to Recruitment@. -->
+        <form class="contact-form" action="https://formsubmit.co/Recruitment@aiimplementationbyamreteck.com" method="post">
+          <input type="hidden" name="_subject" value="New talent pool application - AI Implementation by Amreteck">
+          <input type="hidden" name="_next" value="https://www.aiimplementationbyamreteck.com/thanks.html">
+          <input type="hidden" name="_template" value="table">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
           <label for="name">Name</label>
           <input id="name" name="name" type="text" autocomplete="name" required>
 

@@ -14,6 +14,7 @@ The site uses plain HTML and CSS. It has no JavaScript, framework or build step.
 | `about.html` | About | Story, mission, values, founder bio, location and industries |
 | `careers.html` | Careers | Roles sought, contract vs. direct hire, talent pool form, Recruitment email |
 | `contact.html` | Contact | Both emails, phone, address, and an inquiry form with a message field |
+| `thanks.html` | Thank you | Page shown after a form is sent |
 | `privacy.html` | Privacy | Sample privacy policy covering the contact and careers forms |
 | `styles.css` | — | Shared styles. Change the colors in the `:root` variables at the top |
 | `favicon.svg`, `robots.txt`, `sitemap.xml` | — | Tab icon and search-engine files |
@@ -50,16 +51,30 @@ To serve the site over HTTP instead, run this from this folder (needs Node.js):
 npx http-server -p 8001
 ```
 
+## Forms
+
+Both forms post to [FormSubmit](https://formsubmit.co), which needs no account and emails each submission:
+
+| Form | Sent to | Subject |
+|---|---|---|
+| `contact.html` | contact@aiimplementationbyamreteck.com | New website inquiry |
+| `careers.html` | Recruitment@aiimplementationbyamreteck.com | New talent pool application |
+
+After sending, visitors land on `thanks.html`. A hidden `_honey` field filters simple spam bots, and FormSubmit shows a CAPTCHA step.
+
+**One-time activation:** the first submission to each address triggers an activation email from FormSubmit to that address. Click the link in it, or messages won't be delivered. FormSubmit then shows a random alias for the address; you can replace the email in the form's `action` with that alias to keep the address out of the page source.
+
 ## Known limitations
 
-- **The contact and careers forms do not send anything yet.** They use `action="#"`. Before you switch the domain, point them at a form service such as Formspree, or at a backend. The current GoDaddy form does work, so switching without a form backend would lose incoming leads.
 - The careers form has no file upload. Candidates are asked to email their resume to Recruitment@aiimplementationbyamreteck.com.
 - The copy contains no real stats, clients or testimonials. Add real ones only when you can verify them.
 - There is no analytics. If you add it, update the Cookies section of the privacy policy.
 
 ## Deployment
 
-Any static host works, such as Vercel, Netlify, GitHub Pages or Cloudflare Pages. Upload the contents of this folder. To serve it at www.aiimplementationbyamreteck.com, add the domain in the host's dashboard. Then update the DNS records at GoDaddy, using the records the host gives you. This takes the site off GoDaddy Website Builder. Keep the GoDaddy email (MX) records as they are so the @aiimplementationbyamreteck.com addresses keep working.
+The site is hosted on GitHub Pages from the separate repo [Amreteck/aiimplementationbyamreteck-site](https://github.com/Amreteck/aiimplementationbyamreteck-site) and served at https://www.aiimplementationbyamreteck.com. To publish a change, copy this folder's files into that repo and push to `main`. GitHub republishes within a minute or two.
+
+GoDaddy DNS for the domain: CNAME `www` → `amreteck.github.io`, and four A records for `@` → 185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153. Leave the MX and email CNAME records (autodiscover, email, lyncdiscover, msoid) as they are.
 
 ## License
 

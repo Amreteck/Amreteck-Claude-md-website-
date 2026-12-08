@@ -12,6 +12,7 @@ The site uses plain HTML and CSS. It has no JavaScript, framework or build step.
 | `services.html` | Services | AI Process Automation (`#automation`), industry examples (`#industries`), AI Talent & Manpower Supply (`#talent`), pharma example (`#validation-agent`) |
 | `how-it-works.html` | How It Works | 5-step engagement process, deliverables, the 30–40% target, FAQ |
 | `about.html` | About | Story, mission, values, founder bio, location and industries |
+| `ai-agent.html` | AI Agent | AI Validation Drafting Agent page (from the Amreteck LLC site, in this site's style) |
 | `careers.html` | Careers | Roles sought, contract vs. direct hire, talent pool form, Recruitment email |
 | `contact.html` | Contact | Both emails, phone, address, and an inquiry form with a message field |
 | `thanks.html` | Thank you | Page shown after a form is sent |
@@ -39,7 +40,7 @@ After you replace the text, delete its `<span class="ph">…</span>` tag. The ma
 
 ## Links to Amreteck LLC
 
-The Amreteck LLC pharmaceutical consulting site is included in the `amreteck/` subfolder and served at https://www.aiimplementationbyamreteck.com/amreteck/. The AI Agent menu and footer link go to `amreteck/ai-agent.html`, and each Amreteck page links back here with an "AI Implementation" footer link. The `amreteck/` pages are copied from the `Amreteck/amreteck-site` repo (and `../amreteck/`); when you change them there, copy them here too. The Amreteck contact form still uses `action="#"` and does not send yet.
+The Amreteck LLC pharmaceutical consulting site is included in the `amreteck/` subfolder and served at https://www.aiimplementationbyamreteck.com/amreteck/. The AI Agent menu and footer link go to this site's own `ai-agent.html`, which is built from `amreteck/ai-agent.html` in this site's style, and each Amreteck page links back here with an "AI Implementation" footer link. The `amreteck/` pages are copied from the `Amreteck/amreteck-site` repo (and `../amreteck/`); when you change them there, copy them here too. The Amreteck contact form still uses `action="#"` and does not send yet.
 
 ## Running it locally
 

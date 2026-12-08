@@ -415,3 +415,4 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 }
 .contact-info a, .footer-contact a { overflow-wrap: anywhere; }
 .contact-inner > * { min-width: 0; }
+.cta-band .text-link { color: var(--accent); }

@@ -48,8 +48,12 @@
           </ul>
         </div>
 
-        <!-- NOTE: action="#" means this form does not send anything yet. Connect it to a form service or backend before going live. -->
-        <form class="contact-form" action="#" method="post">
+        <form class="contact-form" action="https://formsubmit.co/info@amreteck.com" method="post">
+          <input type="hidden" name="_subject" value="New website inquiry - Amreteck LLC">
+          <input type="hidden" name="_next" value="https://www.aiimplementationbyamreteck.com/amreteck/thanks.html">
+          <input type="hidden" name="_template" value="table">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
           <label for="name">Name</label>
           <input id="name" name="name" type="text" autocomplete="name" required>
 

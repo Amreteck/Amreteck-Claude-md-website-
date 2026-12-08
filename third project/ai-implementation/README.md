@@ -10,7 +10,7 @@ The site uses plain HTML and CSS. It has no JavaScript, framework or build step.
 |---|---|---|
 | `index.html` | Home | Hero with industries, two-service teaser, 4-step process preview, values (Quality First, Expert Care, Real Results), AI Validation Drafting Agent example, call to action |
 | `services.html` | Services | AI Process Automation (`#automation`), industry examples (`#industries`), AI Talent & Manpower Supply (`#talent`), pharma example (`#validation-agent`) |
-| `how-it-works.html` | How It Works | 5-step engagement process, deliverables, measured results, FAQ |
+| `how-it-works.html` | How It Works | 5-step engagement process, deliverables, the 15–40% efficiency target, FAQ |
 | `about.html` | About | Story, mission, values, founder bio, location and industries |
 | `ai-agent.html` | AI Agent | AI Validation Drafting Agent page (from the Amreteck LLC site, in this site's style) |
 | `careers.html` | Careers | Roles sought, contract vs. direct hire, talent pool form, Recruitment email |
@@ -32,7 +32,7 @@ Select-String -Path *.html -Pattern "PLACEHOLDER"
 
 After you replace the text, delete its `<span class="ph">…</span>` tag. The main items are:
 
-- Measured time savings: add real figures or a client example once you can verify them (`index.html`, `services.html`, `how-it-works.html`)
+- The 15–40% efficiency figure (based on the AI agent workflow): add a client example once you can verify it (`index.html`, `services.html`, `how-it-works.html`)
 - Industry examples and the roles you place (`services.html`, `careers.html`)
 - Company story, the relationship to Amreteck LLC, mission, founder name, bio and quote, and service area (`about.html`)
 - Data-handling description and typical project timelines (`how-it-works.html`)

@@ -403,3 +403,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 .cards > *, .about > *, .contact-inner > *, .feature-band > * { min-width: 0; }
 .contact-info a, .footer-contact a, h2, h3 { overflow-wrap: anywhere; }
 .ph { white-space: normal; }
+
+/* ===== Business development flyer ===== */
+.flyer-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.25rem; margin-bottom: 1.5rem; }
+.flyer-frame { display: block; width: 100%; max-width: 860px; aspect-ratio: 8.5 / 11; margin: 0 auto; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); background: #fff; }
+.flyer-fallback { padding: 2rem; text-align: center; }

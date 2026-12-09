@@ -408,3 +408,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 .flyer-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.25rem; margin-bottom: 1.5rem; }
 .flyer-frame { display: block; width: 100%; max-width: 860px; aspect-ratio: 8.5 / 11; margin: 0 auto; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); background: #fff; }
 .flyer-fallback { padding: 2rem; text-align: center; }
+
+/* ===== Service video ===== */
+.service-video { display: block; width: 100%; max-width: 1000px; aspect-ratio: 16 / 9; margin: 0 auto; border-radius: var(--radius); box-shadow: var(--shadow); background: #0f2a44; }
+.video-note { text-align: center; margin-top: 1rem; color: var(--muted, #5b6b7f); font-size: .95rem; }

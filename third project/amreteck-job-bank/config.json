@@ -1,0 +1,153 @@
+{
+  "_readme": "Amreteck Job Bank settings. Put API keys in config.local.json (not committed); any key there overrides this file.",
+
+  "server": { "host": "127.0.0.1", "port": 4321 },
+
+  "deactivateAfterDays": 14,
+  "requestDelayMs": 1500,
+
+  "categories": {
+    "Validation": [
+      "validation", "validations", "cqv", "commissioning", "qualification", "csv",
+      "computer system validation", "computerized system", "iq/oq/pq", "c&q", "cleaning validation",
+      "process validation", "equipment qualification", "validierung", "qualifizierung"
+    ],
+    "QC": [
+      "quality control", "qc", "microbiolog", "analytical chemist", "analytical scientist",
+      "laboratory analyst", "lab analyst", "chemist", "stability", "environmental monitoring", "qualitätskontrolle"
+    ],
+    "Quality / QA": [
+      "quality assurance", "qa", "quality", "gmp compliance", "compliance specialist",
+      "capa", "deviation", "qms", "quality systems", "auditor", "qualified person", "regulatory compliance",
+      "batch record", "batch release", "data integrity", "supplier quality", "qualitätssicherung"
+    ],
+    "Projects": [
+      "project manager", "program manager", "programme manager", "project lead", "project engineer",
+      "pmo", "project director", "project coordinator", "capital project", "projektleiter", "projektmanager"
+    ],
+    "Engineering": [
+      "process engineer", "manufacturing engineer", "automation engineer", "mes", "manufacturing execution",
+      "packaging engineer", "facilities engineer", "facility engineer", "maintenance engineer", "reliability engineer",
+      "engineering manager", "plant engineer", "equipment engineer", "controls engineer", "process development engineer",
+      "technical operations", "tech transfer", "technology transfer", "msat", "engineer", "ingenieur"
+    ]
+  },
+
+  "_genericTitleKeywords": "Broad words that count only for jobs from pharma/med-device companies, target companies or your own alerts.",
+  "genericTitleKeywords": ["engineer", "ingenieur", "quality", "engineering manager", "chemist", "stability", "project lead", "technical operations"],
+
+  "excludeTitleKeywords": [
+    "sales representative", "sales rep", "account manager", "account executive", "territory manager",
+    "medical science liaison", "marketing", "receptionist", "driver", "nurse", "physician", "pharmacist",
+    "software engineer", "data engineer", "frontend", "front-end", "backend", "full stack", "full-stack", "devops",
+    "cloud", "ai engineer", "machine learning", "talent acquisition", "recruiter",
+    "it helpdesk", "help desk", "intern", "internship", "werkstudent", "praktikum"
+  ],
+
+  "industryKeywords": [
+    "pharma", "pharmaceutical", "biotech", "biopharma", "biologics", "medical device", "medical devices",
+    "medtech", "gmp", "cgmp", "gxp", "fda", "iso 13485", "21 cfr", "annex 11", "annex 1", "aseptic", "sterile",
+    "vaccine", "drug product", "drug substance", "cdmo", "cmo", "api manufacturing", "biopharmaceutical", "ich q"
+  ],
+
+  "searchTerms": [
+    "validation", "commissioning qualification", "quality assurance", "quality control",
+    "quality engineer", "project manager", "project engineer", "process engineer",
+    "automation engineer", "MES"
+  ],
+
+  "sources": {
+    "workday": {
+      "enabled": true,
+      "_help": "Polite pacing: one request every delayMs. A company that answers 'too many requests' is skipped until the next run.",
+      "delayMs": 4000,
+      "maxPagesPerTerm": 2,
+      "companies": [
+        { "name": "Pfizer", "host": "pfizer.wd1.myworkdayjobs.com", "tenant": "pfizer", "site": "PfizerCareers" },
+        { "name": "Bristol Myers Squibb", "host": "bristolmyerssquibb.wd5.myworkdayjobs.com", "tenant": "bristolmyerssquibb", "site": "BMS" },
+        { "name": "GSK", "host": "gsk.wd5.myworkdayjobs.com", "tenant": "gsk", "site": "GSKCareers" },
+        { "name": "Medtronic", "host": "medtronic.wd1.myworkdayjobs.com", "tenant": "medtronic", "site": "MedtronicCareers" },
+        { "name": "Baxter", "host": "baxter.wd1.myworkdayjobs.com", "tenant": "baxter", "site": "baxter" },
+        { "name": "BD (Becton Dickinson)", "host": "bdx.wd1.myworkdayjobs.com", "tenant": "bdx", "site": "EXTERNAL_CAREER_SITE_USA" },
+        { "name": "Thermo Fisher Scientific", "host": "thermofisher.wd5.myworkdayjobs.com", "tenant": "thermofisher", "site": "ThermoFisherCareers" },
+        { "name": "Danaher (incl. Cepheid)", "host": "danaher.wd1.myworkdayjobs.com", "tenant": "danaher", "site": "DanaherJobs" },
+        { "name": "Gilead Sciences", "host": "gilead.wd1.myworkdayjobs.com", "tenant": "gilead", "site": "gileadcareers" },
+
+        { "_note": "Unverified: these sites refused automated checks during setup (HTTP 429). Set enabled true to try them.",
+          "name": "Merck / MSD", "host": "msd.wd5.myworkdayjobs.com", "tenant": "msd", "site": "SearchJobs", "enabled": false },
+        { "name": "AstraZeneca", "host": "astrazeneca.wd3.myworkdayjobs.com", "tenant": "astrazeneca", "site": "Careers", "enabled": false },
+        { "name": "Novartis", "host": "novartis.wd3.myworkdayjobs.com", "tenant": "novartis", "site": "Novartis_Careers", "enabled": false },
+        { "name": "Amgen", "host": "amgen.wd1.myworkdayjobs.com", "tenant": "amgen", "site": "Careers", "enabled": false },
+        { "name": "Takeda", "host": "takeda.wd3.myworkdayjobs.com", "tenant": "takeda", "site": "External", "enabled": false },
+        { "name": "Sanofi", "host": "sanofi.wd3.myworkdayjobs.com", "tenant": "sanofi", "site": "SanofiCareers", "enabled": false },
+        { "name": "Teva", "host": "teva.wd3.myworkdayjobs.com", "tenant": "teva", "site": "TEVA", "enabled": false },
+        { "name": "Moderna", "host": "modernatx.wd1.myworkdayjobs.com", "tenant": "modernatx", "site": "M_tx", "enabled": false },
+        { "name": "AbbVie", "host": "abbvie.wd1.myworkdayjobs.com", "tenant": "abbvie", "site": "AbbVieCareers", "enabled": false },
+        { "name": "CSL", "host": "csl.wd1.myworkdayjobs.com", "tenant": "csl", "site": "CSL_External", "enabled": false },
+        { "name": "Stryker", "host": "stryker.wd1.myworkdayjobs.com", "tenant": "stryker", "site": "StrykerCareers", "enabled": false }
+      ]
+    },
+
+    "greenhouse": {
+      "enabled": true,
+      "_help": "Board token = the word after boards.greenhouse.io/ in a company's careers link.",
+      "companies": [
+        { "name": "Beam Therapeutics", "token": "beamtherapeutics" },
+        { "name": "Relay Therapeutics", "token": "relaytherapeutics" },
+        { "name": "AbCellera", "token": "abcellera" }
+      ]
+    },
+
+    "lever": {
+      "enabled": true,
+      "_help": "Company id = the word after jobs.lever.co/ in a company's careers link.",
+      "companies": []
+    },
+
+    "smartrecruiters": {
+      "enabled": true,
+      "_help": "Company id = the word after careers.smartrecruiters.com/ in a company's careers link.",
+      "companies": []
+    },
+
+    "adzuna": {
+      "enabled": true,
+      "_help": "Free key at https://developer.adzuna.com - put appId and appKey in config.local.json. Skipped until both are set.",
+      "appId": "",
+      "appKey": "",
+      "countries": ["us", "ca", "gb", "ie", "de", "fr", "nl", "be", "ch", "es", "it", "pl", "at", "au", "nz"],
+      "terms": [
+        "pharmaceutical validation", "GMP quality assurance", "pharmaceutical quality control",
+        "commissioning qualification CQV", "pharmaceutical project manager", "pharmaceutical process engineer"
+      ],
+      "maxDaysOld": 14,
+      "pages": 1
+    },
+
+    "usajobs": {
+      "enabled": true,
+      "_help": "Free key at https://developer.usajobs.gov - put apiKey and the email you registered with in config.local.json. Skipped until both are set.",
+      "apiKey": "",
+      "email": "",
+      "terms": ["validation", "quality assurance", "quality control", "consumer safety officer", "project manager pharmaceutical"]
+    },
+
+    "arbeitnow": {
+      "enabled": true,
+      "_help": "Free public job board API (mostly Germany / EU). Jobs are kept only when they mention pharma/biotech/GMP.",
+      "pages": 3
+    },
+
+    "rss": {
+      "enabled": true,
+      "_help": "Any RSS or Atom job feed. trusted=true keeps every matching-title job without the pharma keyword check.",
+      "feeds": []
+    },
+
+    "email": {
+      "enabled": true,
+      "_help": "Save LinkedIn / Indeed / Glassdoor / Bayt job-alert emails as .eml files into the inbox folder.",
+      "inboxDir": "inbox"
+    }
+  }
+}

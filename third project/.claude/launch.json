@@ -51,6 +51,14 @@
         "8003"
       ],
       "port": 8003
+    },
+    {
+      "name": "amreteck-job-bank",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "C:/Users/chow7/OneDrive/Desktop/AI Training Claude/third project/amreteck-job-bank/src/server.js"
+      ],
+      "port": 4321
     }
   ]
 }

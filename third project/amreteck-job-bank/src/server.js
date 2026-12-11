@@ -13,7 +13,10 @@ import { buildWorkbook } from './export.js';
 const cfg = loadConfig();
 const db = openDb();
 const PUBLIC = path.join(ROOT, 'public');
-const STATIC = { '/': 'index.html', '/index.html': 'index.html', '/app.js': 'app.js', '/styles.css': 'styles.css' };
+const STATIC = {
+  '/': 'index.html', '/index.html': 'index.html', '/app.js': 'app.js', '/styles.css': 'styles.css',
+  '/add': 'add.html', '/add.js': 'add.js', '/bookmarklet.js': 'bookmarklet.js',
+};
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8' };
 
 let collectRun = { running: false, startedAt: null, finishedAt: null, exitCode: null, output: '' };

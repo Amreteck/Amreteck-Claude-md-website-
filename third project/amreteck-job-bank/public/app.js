@@ -156,4 +156,15 @@ $('refreshBtn').addEventListener('click', async () => {
 });
 $('logClose').addEventListener('click', () => $('logDialog').close());
 
+// Bookmark button: build a javascript: link from /bookmarklet.js pointing at this app's address.
+$('bmBtn').addEventListener('click', async () => {
+  const src = await (await fetch('/bookmarklet.js')).text();
+  const code = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/__JOB_BANK__/g, location.origin)
+    .split('\n').map(l => l.trim()).filter(Boolean).join(' ');
+  $('bmLink').href = `javascript:${encodeURIComponent(code)}`;
+  $('bmDialog').showModal();
+});
+$('bmLink').addEventListener('click', e => { e.preventDefault(); alert('Drag this button onto your bookmarks bar, then use it on a job page.'); });
+$('bmClose').addEventListener('click', () => $('bmDialog').close());
+
 loadMeta().then(() => load(true)).catch(err => { $('resultCount').textContent = `Could not load jobs: ${err.message}`; });

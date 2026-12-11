@@ -19,6 +19,7 @@
       <span id="collectStatus" class="muted"></span>
       <button id="refreshBtn" class="btn">Refresh now</button>
       <button id="addBtn" class="btn">Add job</button>
+      <button id="bmBtn" class="btn">Bookmark button</button>
       <button id="exportBtn" class="btn btn-accent">Export to Excel</button>
     </div>
   </header>
@@ -86,6 +87,21 @@
         <button type="submit" class="btn btn-accent">Save job</button>
       </div>
     </form>
+  </dialog>
+
+  <dialog id="bmDialog">
+    <h2>"Add to Job Bank" bookmark button</h2>
+    <p>Save jobs from LinkedIn, Indeed or any job site with one click.</p>
+    <p class="bm-wrap"><a id="bmLink" class="bm-link" href="#">+ Add to Job Bank</a></p>
+    <ol class="bm-steps">
+      <li>Show your browser's bookmarks bar: press <b>Ctrl + Shift + B</b> (Chrome / Edge).</li>
+      <li><b>Drag</b> the gold button above onto the bookmarks bar.</li>
+      <li>Open a job on LinkedIn or Indeed, then click <b>+ Add to Job Bank</b> in your bookmarks bar.</li>
+      <li>A small window opens with the title, company, location and link filled in. Check them and click <b>Save</b>.</li>
+    </ol>
+    <p class="muted">The Job Bank must be running (<code>npm start</code>) for the window to open. If your browser blocks the pop-up, allow pop-ups for that site.
+      The button only reads the job page you are looking at, when you click it.</p>
+    <div class="dialog-actions"><button id="bmClose" class="btn">Close</button></div>
   </dialog>
 
   <dialog id="logDialog">

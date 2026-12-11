@@ -62,6 +62,16 @@ Create `config.local.json` next to `config.json` (it is not committed to git):
 
 Sources without keys are skipped.
 
+### "Add to Job Bank" bookmark button
+
+Save single jobs from LinkedIn, Indeed or any job site with one click:
+
+1. In the app, click **Bookmark button** and drag the gold **+ Add to Job Bank** button onto your browser's bookmarks bar (Ctrl + Shift + B shows the bar).
+2. Open a job on LinkedIn or Indeed and click **+ Add to Job Bank**.
+3. A small window opens with the title, company, location and link filled in. Check them and click **Save**.
+
+The Job Bank must be running (`npm start`). The button reads only the job page you're viewing, and only when you click it. If the details come up blank because a site changed its layout, type them in before saving.
+
 ### LinkedIn and Indeed alerts
 
 1. On LinkedIn / Indeed, create job alerts for searches such as *"validation engineer pharmaceutical"*, *"CQV"*, *"QA specialist GMP"*, for each country you want.

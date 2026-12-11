@@ -4,13 +4,14 @@ A local database of job postings in **pharmaceuticals and medical devices** for:
 
 | Category | Examples |
 |---|---|
+| CSV | Computer system validation / CSA, GAMP, Part 11 / Annex 11, IT quality, digital validation |
 | CQV | Commissioning & qualification, C&Q, IQ/OQ/PQ, equipment / facility / utilities qualification |
-| Validation | CSV / CSA, cleaning, process, method and sterilization validation |
+| Validation | Cleaning, process, method and sterilization validation, and other validation roles |
 | AI | AI, machine learning, data science, GenAI / LLM roles in pharma and med-device companies |
 | Quality / QA | Quality assurance, QMS, CAPA, deviations, batch release, supplier quality |
 | QC | Quality control, microbiology, analytical / stability labs |
 | Engineering | Process, manufacturing, automation, MES, MSAT, facilities engineers |
-| Projects | Project / program managers, project engineers, capital projects |
+| PM | Project / program managers, project engineers, capital projects |
 
 It covers the USA, Canada, Europe, Australia & NZ, the Middle East and Bangladesh, collects new postings every day, and gives you a search page to track what you've applied to.
 

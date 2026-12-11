@@ -18,13 +18,17 @@
       "llm", "large language model", "data scientist", "data science", "computer vision", "nlp", "ml engineer",
       "mlops", "intelligent automation", "künstliche intelligenz", "ki"
     ],
+    "CSV": [
+      "csv", "csa", "computer system validation", "computer systems validation", "computerized system",
+      "computerised system", "computer software assurance", "software validation", "system validation", "gamp",
+      "part 11", "annex 11", "it validation", "it qa", "it quality", "csv/csa", "lims validation", "digital validation"
+    ],
     "CQV": [
       "cqv", "c&q", "c & q", "commissioning", "qualification", "iq/oq/pq", "iq/oq", "equipment qualification",
       "facility qualification", "utilities qualification", "qualifizierung", "inbetriebnahme"
     ],
     "Validation": [
-      "validation", "validations", "csv", "csa", "computer system validation", "computerized system",
-      "cleaning validation", "process validation", "method validation", "sterilization validation", "validierung"
+      "validation", "validations", "cleaning validation", "process validation", "method validation", "sterilization validation", "validierung"
     ],
     "QC": [
       "quality control", "qc", "microbiolog", "analytical chemist", "analytical scientist",
@@ -35,8 +39,8 @@
       "capa", "deviation", "qms", "quality systems", "auditor", "qualified person", "regulatory compliance",
       "batch record", "batch release", "data integrity", "supplier quality", "qualitätssicherung"
     ],
-    "Projects": [
-      "project manager", "program manager", "programme manager", "project lead", "project engineer",
+    "PM": [
+      "project manager", "project management", "program manager", "programme manager", "project lead", "project engineer",
       "pmo", "project director", "project coordinator", "capital project", "projektleiter", "projektmanager"
     ],
     "Engineering": [
@@ -70,7 +74,7 @@
   "searchTerms": [
     "validation", "commissioning qualification", "quality assurance", "quality control",
     "quality engineer", "project manager", "project engineer", "process engineer",
-    "automation engineer", "MES", "artificial intelligence", "machine learning"
+    "automation engineer", "MES", "computer system validation", "artificial intelligence", "machine learning"
   ],
 
   "sources": {
@@ -163,7 +167,7 @@
       "countries": ["us", "ca", "gb", "ie", "de", "fr", "nl", "be", "ch", "es", "it", "pl", "at", "au", "nz", "in", "sg"],
       "terms": [
         "pharmaceutical validation", "GMP quality assurance", "pharmaceutical quality control",
-        "commissioning qualification CQV", "CQV engineer", "pharmaceutical AI", "machine learning pharmaceutical", "pharmaceutical project manager", "pharmaceutical process engineer"
+        "commissioning qualification CQV", "computer system validation CSV", "CQV engineer", "pharmaceutical AI", "machine learning pharmaceutical", "pharmaceutical project manager", "pharmaceutical process engineer"
       ],
       "maxDaysOld": 14,
       "pages": 1

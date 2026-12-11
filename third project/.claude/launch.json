@@ -69,6 +69,26 @@
         "8004"
       ],
       "port": 8004
+    },
+    {
+      "name": "ga-listing-web",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "C:/Users/chow7/OneDrive/Desktop/AI Training Claude/third project/.claude/serve.js",
+        "C:/Users/chow7/GA Listing Collector/web",
+        "8005"
+      ],
+      "port": 8005
+    },
+    {
+      "name": "ga-real-estate-web",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "C:/Users/chow7/OneDrive/Desktop/AI Training Claude/third project/.claude/serve.js",
+        "C:/Users/chow7/GA Real Estate Collector/web",
+        "8006"
+      ],
+      "port": 8006
     }
   ]
 }

@@ -14,13 +14,14 @@ import * as workday from './sources/workday.js';
 import * as greenhouse from './sources/greenhouse.js';
 import * as lever from './sources/lever.js';
 import * as smartrecruiters from './sources/smartrecruiters.js';
+import * as ashby from './sources/ashby.js';
 import * as adzuna from './sources/adzuna.js';
 import * as usajobs from './sources/usajobs.js';
 import * as arbeitnow from './sources/arbeitnow.js';
 import * as rss from './sources/rss.js';
 import * as email from './sources/email-import.js';
 
-const SOURCES = { email, greenhouse, lever, smartrecruiters, arbeitnow, rss, usajobs, adzuna, workday };
+const SOURCES = { email, greenhouse, lever, smartrecruiters, ashby, arbeitnow, rss, usajobs, adzuna, workday };
 
 export async function collect(only = []) {
   const cfg = loadConfig();
@@ -60,7 +61,7 @@ export async function collect(only = []) {
     totals.fetched += raw.length; totals.kept += kept; totals.new += added;
   }
   const resorted = reclassify(db, cfg);
-  if (resorted) log(`Re-sorted ${resorted} saved job(s) into updated categories`);
+  if (resorted) log(`Updated the category or region of ${resorted} saved job(s)`);
   const stale = deactivateStale(db, cfg.deactivateAfterDays || 14);
   const active = db.prepare('SELECT COUNT(*) AS n FROM jobs WHERE is_active = 1').get().n;
   log(`=== Done: scanned ${totals.fetched}, matched ${totals.kept}, new ${totals.new}, marked inactive ${stale}, active jobs ${active} ===`);

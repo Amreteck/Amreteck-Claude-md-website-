@@ -66,6 +66,12 @@ const PATTERNS = [
     url: id => `https://www.glassdoor.com/job-listing/index.htm?jl=${id}` },
   { site: 'bayt', re: /https?:\/\/(?:[a-z]+\.)?bayt\.com\/[^\s"'<>]*?jobs\/[^\s"'<>]*?-(\d{6,})\/?/i,
     url: id => `https://www.bayt.com/en/job/${id}/` },
+  { site: 'bdjobs', country: 'Bangladesh', re: /https?:\/\/(?:[a-z]+\.)?bdjobs\.com\/[^\s"'<>]*?(?:[?&]id=|details\/)(\d{5,})/i,
+    url: id => `https://jobs.bdjobs.com/jobdetails.asp?id=${id}` },
+  { site: 'naukri', country: 'India', re: /https?:\/\/(?:[a-z]+\.)?naukri\.com\/job-listings-[^\s"'<>?]*?-(\d{9,})/i,
+    url: (id, link) => link.split('?')[0] },
+  { site: 'seek', country: 'Australia', re: /https?:\/\/(?:[a-z]+\.)?seek\.com\.au\/job\/(\d{6,})/i,
+    url: id => `https://www.seek.com.au/job/${id}` },
 ];
 
 const NOISE = /^(view job|apply|apply now|easy apply|see more jobs|see all jobs|promoted|actively recruiting|be an early applicant|new|\d+ (applicants?|connections?)|.*school alumni.*|.*connection works here.*|unsubscribe|.*job alert.*|jobs similar to.*)$/i;
@@ -83,11 +89,11 @@ function jobsFromHtml(html) {
   while ((m = anchor.exec(html))) {
     const href = m[1].replace(/&amp;/g, '&');
     for (const p of PATTERNS) {
-      const id = href.match(p.re)?.[1];
+      const mm = href.match(p.re), id = mm?.[1];
       if (!id) continue;
       const key = `${p.site}:${id}`;
       const title = stripHtml(m[2]);
-      const job = jobs.get(key) || { site: p.site, id, url: p.url(id), title: '', company: '', location: '' };
+      const job = jobs.get(key) || { site: p.site, id, url: p.url(id, mm[0]), country: p.country, title: '', company: '', location: '' };
       if (!job.title && title && !NOISE.test(title) && title.length < 140) {
         job.title = title;
         const after = html.slice(anchor.lastIndex, anchor.lastIndex + 1500)
@@ -110,7 +116,7 @@ function jobsFromText(text) {
   const lines = text.split(/\r?\n/).map(s => s.trim());
   lines.forEach((line, i) => {
     for (const p of PATTERNS) {
-      const id = line.match(p.re)?.[1];
+      const mm = line.match(p.re), id = mm?.[1];
       if (!id || jobs.has(`${p.site}:${id}`)) continue;
       const prev = [];
       for (let k = i - 1; k >= 0 && prev.length < 3; k--) {
@@ -122,7 +128,7 @@ function jobsFromText(text) {
       if (!prev.length) continue;
       let [title, company = '', location = ''] = prev;
       if (prev.length === 2 && / [-·] /.test(company)) [company, location] = company.split(/ [-·] /);
-      jobs.set(`${p.site}:${id}`, { site: p.site, id, url: p.url(id), title, company, location });
+      jobs.set(`${p.site}:${id}`, { site: p.site, id, url: p.url(id, mm[0]), country: p.country, title, company, location });
     }
   });
   return [...jobs.values()];
@@ -152,6 +158,7 @@ export async function fetchJobs(cfg, log) {
           company: j.company || null,
           location: j.location || null,
           url: j.url,
+          defaultCountry: j.country,
           posted_date: isoDate(mail.date) || isoDate(new Date()),
           industryTrusted: true,      // the user set these alerts up for their own search
           keepUncategorized: true,

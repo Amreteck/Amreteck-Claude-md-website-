@@ -111,20 +111,48 @@
       "companies": [
         { "name": "Beam Therapeutics", "token": "beamtherapeutics" },
         { "name": "Relay Therapeutics", "token": "relaytherapeutics" },
-        { "name": "AbCellera", "token": "abcellera" }
+        { "name": "AbCellera", "token": "abcellera" },
+        { "name": "PolyNovo (Australia)", "token": "polynovo" },
+        { "_note": "AI drug-discovery and AI-in-healthcare companies", "name": "Recursion", "token": "recursionpharmaceuticals" },
+        { "name": "Generate Biomedicines", "token": "generatebiomedicines" },
+        { "name": "PathAI", "token": "pathai" },
+        { "name": "Isomorphic Labs", "token": "isomorphiclabs" },
+        { "name": "Valo Health", "token": "valohealth" },
+        { "name": "Inceptive", "token": "inceptive" },
+        { "name": "Xaira Therapeutics", "token": "xairatherapeutics" },
+        { "name": "Formation Bio", "token": "formationbio" },
+        { "name": "Cellarity", "token": "cellarity" },
+        { "name": "Profluent", "token": "profluent" }
       ]
     },
 
     "lever": {
       "enabled": true,
       "_help": "Company id = the word after jobs.lever.co/ in a company's careers link.",
-      "companies": []
+      "companies": [
+        { "name": "Enveda", "id": "enveda" }
+      ]
     },
 
     "smartrecruiters": {
       "enabled": true,
       "_help": "Company id = the word after careers.smartrecruiters.com/ in a company's careers link.",
-      "companies": []
+      "companies": [
+        { "name": "ResMed", "id": "resmed" }
+      ]
+    },
+
+    "ashby": {
+      "enabled": true,
+      "_help": "Board name = the word after jobs.ashbyhq.com/ in a company's careers link.",
+      "companies": [
+        { "name": "insitro", "board": "insitro" },
+        { "name": "Absci", "board": "absci" },
+        { "name": "Owkin", "board": "owkin" },
+        { "name": "Cradle", "board": "cradlebio" },
+        { "name": "Chai Discovery", "board": "chaidiscovery" },
+        { "name": "Latent Labs", "board": "latentlabs" }
+      ]
     },
 
     "adzuna": {
@@ -132,10 +160,10 @@
       "_help": "Free key at https://developer.adzuna.com - put appId and appKey in config.local.json. Skipped until both are set.",
       "appId": "",
       "appKey": "",
-      "countries": ["us", "ca", "gb", "ie", "de", "fr", "nl", "be", "ch", "es", "it", "pl", "at", "au", "nz"],
+      "countries": ["us", "ca", "gb", "ie", "de", "fr", "nl", "be", "ch", "es", "it", "pl", "at", "au", "nz", "in", "sg"],
       "terms": [
         "pharmaceutical validation", "GMP quality assurance", "pharmaceutical quality control",
-        "commissioning qualification CQV", "pharmaceutical project manager", "pharmaceutical process engineer"
+        "commissioning qualification CQV", "CQV engineer", "pharmaceutical AI", "machine learning pharmaceutical", "pharmaceutical project manager", "pharmaceutical process engineer"
       ],
       "maxDaysOld": 14,
       "pages": 1

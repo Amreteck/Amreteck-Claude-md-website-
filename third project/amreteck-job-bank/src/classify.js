@@ -3,7 +3,7 @@
 
 const REGION_BY_COUNTRY = {};
 function addRegion(region, list) { for (const c of list) REGION_BY_COUNTRY[c] = region; }
-addRegion('USA', ['United States']);
+addRegion('USA', ['United States', 'Puerto Rico']);
 addRegion('Canada', ['Canada']);
 addRegion('Europe', ['United Kingdom', 'Ireland', 'Germany', 'France', 'Netherlands', 'Belgium', 'Luxembourg',
   'Switzerland', 'Austria', 'Italy', 'Spain', 'Portugal', 'Denmark', 'Sweden', 'Norway', 'Finland', 'Iceland',
@@ -14,6 +14,7 @@ addRegion('Australia & NZ', ['Australia', 'New Zealand']);
 addRegion('Middle East', ['Saudi Arabia', 'United Arab Emirates', 'Qatar', 'Kuwait', 'Bahrain', 'Oman', 'Jordan',
   'Egypt', 'Lebanon', 'Israel', 'Turkey', 'Iraq']);
 addRegion('Bangladesh', ['Bangladesh']);
+addRegion('India', ['India']);
 
 // alias (lower case) -> canonical country
 const COUNTRY_ALIASES = {
@@ -24,9 +25,9 @@ const COUNTRY_ALIASES = {
   'deutschland': 'Germany', 'czechia': 'Czech Republic', 'the netherlands': 'Netherlands', 'holland': 'Netherlands',
   'schweiz': 'Switzerland', 'suisse': 'Switzerland', 'österreich': 'Austria', 'españa': 'Spain', 'italia': 'Italy',
   'uae': 'United Arab Emirates', 'u.a.e.': 'United Arab Emirates', 'ksa': 'Saudi Arabia', 'kingdom of saudi arabia': 'Saudi Arabia',
-  'türkiye': 'Turkey', 'turkiye': 'Turkey', 'korea, republic of': 'South Korea',
+  'türkiye': 'Turkey', 'bharat': 'India', 'jpn': 'Japan', 'chn': 'China', 'ind': 'India', 'aus': 'Australia', 'bgd': 'Bangladesh', 'usa pr': 'Puerto Rico', 'turkiye': 'Turkey', 'korea, republic of': 'South Korea',
 };
-const OTHER_COUNTRIES = ['India', 'China', 'Japan', 'Singapore', 'Malaysia', 'Philippines', 'Indonesia', 'Thailand',
+const OTHER_COUNTRIES = ['China', 'Japan', 'Singapore', 'Malaysia', 'Philippines', 'Indonesia', 'Thailand',
   'Vietnam', 'South Korea', 'Taiwan', 'Hong Kong', 'Pakistan', 'Sri Lanka', 'Brazil', 'Mexico', 'Argentina',
   'Colombia', 'Chile', 'Peru', 'Costa Rica', 'Puerto Rico', 'Dominican Republic', 'South Africa', 'Nigeria', 'Kenya',
   'Morocco', 'Tunisia', 'Algeria', 'Russia'];
@@ -47,6 +48,15 @@ const CA_PROVINCES = {
   NS: 'nova scotia', NB: 'new brunswick', NL: 'newfoundland', PE: 'prince edward island',
 };
 const CITY_HINTS = {
+  'bengaluru': 'India', 'bangalore': 'India', 'hyderabad': 'India', 'mumbai': 'India', 'pune': 'India', 'chennai': 'India',
+  'ahmedabad': 'India', 'vadodara': 'India', 'gurugram': 'India', 'gurgaon': 'India', 'noida': 'India', 'new delhi': 'India',
+  'goa': 'India', 'visakhapatnam': 'India', 'vizag': 'India', 'kolkata': 'India', 'navi mumbai': 'India', 'thane': 'India',
+  'baddi': 'India', 'sikkim': 'India', 'aurangabad': 'India', 'nashik': 'India', 'indore': 'India', 'sanand': 'India',
+  'savar': 'Bangladesh', 'narayanganj': 'Bangladesh', 'tongi': 'Bangladesh', 'mirpur': 'Bangladesh', 'sylhet': 'Bangladesh', 'khulna': 'Bangladesh',
+  'port melbourne': 'Australia', 'port melboune': 'Australia', 'canberra': 'Australia', 'hobart': 'Australia', 'gold coast': 'Australia', 'parkville': 'Australia', 'broadmeadows': 'Australia',
+  'macquarie park': 'Australia', 'north ryde': 'Australia', 'bella vista': 'Australia', 'new south wales': 'Australia',
+  'victoria, australia': 'Australia', 'queensland': 'Australia', 'western australia': 'Australia', 'south australia': 'Australia',
+  'humacao': 'Puerto Rico', 'anasco': 'Puerto Rico', 'añasco': 'Puerto Rico', 'san juan, pr': 'Puerto Rico',
   'dhaka': 'Bangladesh', 'chattogram': 'Bangladesh', 'chittagong': 'Bangladesh', 'gazipur': 'Bangladesh',
   'riyadh': 'Saudi Arabia', 'jeddah': 'Saudi Arabia', 'dammam': 'Saudi Arabia', 'dubai': 'United Arab Emirates',
   'abu dhabi': 'United Arab Emirates', 'sharjah': 'United Arab Emirates', 'doha': 'Qatar', 'kuwait city': 'Kuwait',

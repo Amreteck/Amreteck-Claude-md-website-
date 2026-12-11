@@ -59,6 +59,16 @@
         "C:/Users/chow7/OneDrive/Desktop/AI Training Claude/third project/amreteck-job-bank/src/server.js"
       ],
       "port": 4321
+    },
+    {
+      "name": "ai-implementation-pwa",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "C:/Users/chow7/OneDrive/Desktop/AI Training Claude/third project/.claude/serve.js",
+        "C:/Users/chow7/OneDrive/Desktop/AI Training Claude/third project/ai-implementation",
+        "8004"
+      ],
+      "port": 8004
     }
   ]
 }

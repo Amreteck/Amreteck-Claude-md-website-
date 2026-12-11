@@ -8,7 +8,7 @@ const port = Number(process.argv[3] || 8000);
 const types = {
   ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript",
   ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".xml": "application/xml",
-  ".txt": "text/plain", ".ico": "image/x-icon", ".json": "application/json", ".webmanifest": "application/manifest+json",
+  ".txt": "text/plain", ".ico": "image/x-icon", ".json": "application/json", ".webmanifest": "application/manifest+json", ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
 };
 
 http.createServer((req, res) => {

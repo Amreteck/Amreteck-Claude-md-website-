@@ -64,7 +64,7 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin) return;
   if (EXCLUDE && url.pathname.startsWith(EXCLUDE)) return;
   // Large files stream straight from the server and are never cached.
-  if (/\.(mp4|pdf)$/i.test(url.pathname)) return;
+  if (/\.(mp4|pdf|docx)$/i.test(url.pathname)) return;
 
   if (request.mode === 'navigate') {
     event.respondWith(networkFirst(request, 'offline.html'));

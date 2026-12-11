@@ -1,0 +1,25 @@
+{
+  "name": "amreteck-job-bank",
+  "version": "1.0.0",
+  "description": "Amreteck Job Bank - pharma / med-device engineering, validation, quality, QA, QC and project job postings database",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "collect": "node src/collect.js",
+    "export": "node src/export.js",
+    "seed": "node src/seed-companies.js",
+    "publish-site": "node src/publish-site.js",
+    "reclassify": "node src/reclassify.js",
+    "deploy-site": "node src/deploy-site.js",
+    "update-websites": "node src/update-websites.js",
+    "daily": "node src/daily.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "fast-xml-parser": "^5.12.1"
+  }
+}

@@ -1,0 +1,4 @@
+# Real workbook data: kept local only, never pushed (the remote repository is public)
+src/seed.json
+index.html
+*.xlsx

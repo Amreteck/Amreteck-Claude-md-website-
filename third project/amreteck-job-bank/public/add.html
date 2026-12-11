@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add to Amreteck Job Bank</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    body { background: #fff; }
+    .quick { max-width: 520px; margin: 0 auto; padding: 20px; }
+    .quick label { display: block; margin: 10px 0; font-weight: 600; color: var(--navy); }
+    .quick input, .quick select, .quick textarea { display: block; width: 100%; margin-top: 4px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font: inherit; }
+    .done { padding: 12px 14px; border-radius: 8px; background: #e7f6ec; color: #1e7b3c; font-weight: 600; }
+    .done.warn { background: #fff4d9; color: #8a5a00; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">A</span>
+      <div><h1>Add to Job Bank</h1><p>Check the details, then save.</p></div>
+    </div>
+  </header>
+  <main class="quick">
+    <form id="form">
+      <label>Job title * <input name="title" id="title" required maxlength="200" /></label>
+      <label>Company <input name="company" id="company" maxlength="200" /></label>
+      <label>Location <input name="location" id="location" maxlength="200" placeholder="City, Country" /></label>
+      <label>Link <input name="url" id="url" type="url" /></label>
+      <label>Category
+        <select name="category" id="category">
+          <option value="">Detect from title</option>
+          <option>CSV</option><option>CQV</option><option>Validation</option><option>Quality / QA</option><option>QC</option><option>AI</option>
+          <option>Engineering</option><option>PM</option><option>Other</option>
+        </select>
+      </label>
+      <label>Status
+        <select name="status" id="status">
+          <option>Saved</option><option>New</option><option>Applied</option><option>Interviewing</option>
+        </select>
+      </label>
+      <label>Notes <textarea name="notes" id="notes" rows="3"></textarea></label>
+      <p id="error" class="error"></p>
+      <div class="dialog-actions">
+        <button type="button" id="cancel" class="btn">Cancel</button>
+        <button type="submit" class="btn btn-accent">Save to Job Bank</button>
+      </div>
+    </form>
+    <p id="done" class="done" hidden></p>
+  </main>
+  <script src="/add.js"></script>
+</body>
+</html>

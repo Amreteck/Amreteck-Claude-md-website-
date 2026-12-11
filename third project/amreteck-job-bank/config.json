@@ -1,0 +1,212 @@
+{
+  "_readme": "Amreteck Job Bank settings. Put API keys in config.local.json (not committed); any key there overrides this file.",
+
+  "server": { "host": "127.0.0.1", "port": 4321 },
+
+  "publish": {
+    "_help": "npm run publish-site writes the open jobs (no statuses or notes) to job-bank-data.js in these website folders; npm run deploy-site pushes them to the live websites.",
+    "siteFolders": ["../amreteck", "../ai-implementation", "../ai-implementation/amreteck"],
+    "_autoDeploy": "true: the daily run (npm run daily) also pushes the listings to the live websites below. false: only this computer is updated.",
+    "autoDeploy": true,
+    "_minShareOfLiveJobs": "Safety check: the live listings are not replaced when the new list is smaller than this share of them (0.5 = half).",
+    "minShareOfLiveJobs": 0.5,
+    "liveRepos": [
+      { "name": "amreteck.com", "url": "https://github.com/Amreteck/amreteck-site.git", "branch": "main",
+        "files": { "job-bank-data.js": "../amreteck/job-bank-data.js" } },
+      { "name": "aiimplementationbyamreteck.com", "url": "https://github.com/Amreteck/aiimplementationbyamreteck-site.git", "branch": "main",
+        "files": { "job-bank-data.js": "../ai-implementation/job-bank-data.js", "amreteck/job-bank-data.js": "../ai-implementation/amreteck/job-bank-data.js" } }
+    ]
+  },
+
+  "deactivateAfterDays": 14,
+  "requestDelayMs": 1500,
+
+  "_categories": "A job goes in the first category whose keywords appear in its title, checked in this order.",
+  "categories": {
+    "AI": [
+      "ai", "a.i.", "ai/ml", "artificial intelligence", "machine learning", "deep learning", "generative ai", "genai",
+      "llm", "large language model", "data scientist", "data science", "computer vision", "nlp", "ml engineer",
+      "mlops", "intelligent automation", "künstliche intelligenz", "ki"
+    ],
+    "CSV": [
+      "csv", "csa", "computer system validation", "computer systems validation", "computerized system",
+      "computerised system", "computer software assurance", "software validation", "system validation", "gamp",
+      "part 11", "annex 11", "it validation", "it qa", "it quality", "csv/csa", "lims validation", "digital validation"
+    ],
+    "CQV": [
+      "cqv", "c&q", "c & q", "commissioning", "qualification", "iq/oq/pq", "iq/oq", "equipment qualification",
+      "facility qualification", "utilities qualification", "qualifizierung", "inbetriebnahme"
+    ],
+    "Validation": [
+      "validation", "validations", "cleaning validation", "process validation", "method validation", "sterilization validation", "validierung"
+    ],
+    "QC": [
+      "quality control", "qc", "microbiolog", "analytical chemist", "analytical scientist",
+      "laboratory analyst", "lab analyst", "chemist", "stability", "environmental monitoring", "qualitätskontrolle"
+    ],
+    "Quality / QA": [
+      "quality assurance", "qa", "quality", "gmp compliance", "compliance specialist",
+      "capa", "deviation", "qms", "quality systems", "auditor", "qualified person", "regulatory compliance",
+      "batch record", "batch release", "data integrity", "supplier quality", "qualitätssicherung"
+    ],
+    "PM": [
+      "project manager", "project management", "program manager", "programme manager", "project lead", "project engineer",
+      "pmo", "project director", "project coordinator", "capital project", "projektleiter", "projektmanager"
+    ],
+    "Engineering": [
+      "process engineer", "manufacturing engineer", "automation engineer", "mes", "manufacturing execution",
+      "packaging engineer", "facilities engineer", "facility engineer", "maintenance engineer", "reliability engineer",
+      "engineering manager", "plant engineer", "equipment engineer", "controls engineer", "process development engineer",
+      "technical operations", "tech transfer", "technology transfer", "msat", "engineer", "ingenieur"
+    ]
+  },
+
+  "_genericTitleKeywords": "Broad words that count only for jobs from pharma/med-device companies, target companies or your own alerts.",
+  "genericTitleKeywords": ["engineer", "ingenieur", "quality", "engineering manager", "chemist", "stability", "project lead", "technical operations"],
+
+  "excludeTitleKeywords": [
+    "sales representative", "sales rep", "account manager", "account executive", "territory manager",
+    "medical science liaison", "marketing", "receptionist", "driver", "nurse", "physician", "pharmacist",
+    "talent acquisition", "recruiter", "it helpdesk", "help desk", "intern", "internship", "werkstudent", "praktikum"
+  ],
+
+  "_techExcludeKeywords": "General IT titles to skip, except when the title is an AI job (for example 'AI Software Engineer').",
+  "techExcludeKeywords": [
+    "software engineer", "data engineer", "frontend", "front-end", "backend", "full stack", "full-stack", "devops", "cloud"
+  ],
+
+  "industryKeywords": [
+    "pharma", "pharmaceutical", "biotech", "biopharma", "biologics", "medical device", "medical devices",
+    "medtech", "gmp", "cgmp", "gxp", "fda", "iso 13485", "21 cfr", "annex 11", "annex 1", "aseptic", "sterile",
+    "vaccine", "drug product", "drug substance", "cdmo", "cmo", "api manufacturing", "biopharmaceutical", "ich q"
+  ],
+
+  "searchTerms": [
+    "validation", "commissioning qualification", "quality assurance", "quality control",
+    "quality engineer", "project manager", "project engineer", "process engineer",
+    "automation engineer", "MES", "computer system validation", "artificial intelligence", "machine learning"
+  ],
+
+  "sources": {
+    "workday": {
+      "enabled": true,
+      "_help": "Polite pacing: one request every delayMs. A company that answers 'too many requests' is skipped until the next run.",
+      "delayMs": 4000,
+      "maxPagesPerTerm": 2,
+      "companies": [
+        { "name": "Pfizer", "host": "pfizer.wd1.myworkdayjobs.com", "tenant": "pfizer", "site": "PfizerCareers" },
+        { "name": "Bristol Myers Squibb", "host": "bristolmyerssquibb.wd5.myworkdayjobs.com", "tenant": "bristolmyerssquibb", "site": "BMS" },
+        { "name": "GSK", "host": "gsk.wd5.myworkdayjobs.com", "tenant": "gsk", "site": "GSKCareers" },
+        { "name": "Medtronic", "host": "medtronic.wd1.myworkdayjobs.com", "tenant": "medtronic", "site": "MedtronicCareers" },
+        { "name": "Baxter", "host": "baxter.wd1.myworkdayjobs.com", "tenant": "baxter", "site": "baxter" },
+        { "name": "BD (Becton Dickinson)", "host": "bdx.wd1.myworkdayjobs.com", "tenant": "bdx", "site": "EXTERNAL_CAREER_SITE_USA" },
+        { "name": "Thermo Fisher Scientific", "host": "thermofisher.wd5.myworkdayjobs.com", "tenant": "thermofisher", "site": "ThermoFisherCareers" },
+        { "name": "Danaher (incl. Cepheid)", "host": "danaher.wd1.myworkdayjobs.com", "tenant": "danaher", "site": "DanaherJobs" },
+        { "name": "Gilead Sciences", "host": "gilead.wd1.myworkdayjobs.com", "tenant": "gilead", "site": "gileadcareers" },
+
+        { "_note": "Unverified: these sites refused automated checks during setup (HTTP 429). Set enabled true to try them.",
+          "name": "Merck / MSD", "host": "msd.wd5.myworkdayjobs.com", "tenant": "msd", "site": "SearchJobs", "enabled": false },
+        { "name": "AstraZeneca", "host": "astrazeneca.wd3.myworkdayjobs.com", "tenant": "astrazeneca", "site": "Careers", "enabled": false },
+        { "name": "Novartis", "host": "novartis.wd3.myworkdayjobs.com", "tenant": "novartis", "site": "Novartis_Careers", "enabled": false },
+        { "name": "Amgen", "host": "amgen.wd1.myworkdayjobs.com", "tenant": "amgen", "site": "Careers", "enabled": false },
+        { "name": "Takeda", "host": "takeda.wd3.myworkdayjobs.com", "tenant": "takeda", "site": "External", "enabled": false },
+        { "name": "Sanofi", "host": "sanofi.wd3.myworkdayjobs.com", "tenant": "sanofi", "site": "SanofiCareers", "enabled": false },
+        { "name": "Teva", "host": "teva.wd3.myworkdayjobs.com", "tenant": "teva", "site": "TEVA", "enabled": false },
+        { "name": "Moderna", "host": "modernatx.wd1.myworkdayjobs.com", "tenant": "modernatx", "site": "M_tx", "enabled": false },
+        { "name": "AbbVie", "host": "abbvie.wd1.myworkdayjobs.com", "tenant": "abbvie", "site": "AbbVieCareers", "enabled": false },
+        { "name": "CSL", "host": "csl.wd1.myworkdayjobs.com", "tenant": "csl", "site": "CSL_External", "enabled": false },
+        { "name": "Stryker", "host": "stryker.wd1.myworkdayjobs.com", "tenant": "stryker", "site": "StrykerCareers", "enabled": false }
+      ]
+    },
+
+    "greenhouse": {
+      "enabled": true,
+      "_help": "Board token = the word after boards.greenhouse.io/ in a company's careers link.",
+      "companies": [
+        { "name": "Beam Therapeutics", "token": "beamtherapeutics" },
+        { "name": "Relay Therapeutics", "token": "relaytherapeutics" },
+        { "name": "AbCellera", "token": "abcellera" },
+        { "name": "PolyNovo (Australia)", "token": "polynovo" },
+        { "_note": "AI drug-discovery and AI-in-healthcare companies", "name": "Recursion", "token": "recursionpharmaceuticals" },
+        { "name": "Generate Biomedicines", "token": "generatebiomedicines" },
+        { "name": "PathAI", "token": "pathai" },
+        { "name": "Isomorphic Labs", "token": "isomorphiclabs" },
+        { "name": "Valo Health", "token": "valohealth" },
+        { "name": "Inceptive", "token": "inceptive" },
+        { "name": "Xaira Therapeutics", "token": "xairatherapeutics" },
+        { "name": "Formation Bio", "token": "formationbio" },
+        { "name": "Cellarity", "token": "cellarity" },
+        { "name": "Profluent", "token": "profluent" }
+      ]
+    },
+
+    "lever": {
+      "enabled": true,
+      "_help": "Company id = the word after jobs.lever.co/ in a company's careers link.",
+      "companies": [
+        { "name": "Enveda", "id": "enveda" }
+      ]
+    },
+
+    "smartrecruiters": {
+      "enabled": true,
+      "_help": "Company id = the word after careers.smartrecruiters.com/ in a company's careers link.",
+      "companies": [
+        { "name": "ResMed", "id": "resmed" }
+      ]
+    },
+
+    "ashby": {
+      "enabled": true,
+      "_help": "Board name = the word after jobs.ashbyhq.com/ in a company's careers link.",
+      "companies": [
+        { "name": "insitro", "board": "insitro" },
+        { "name": "Absci", "board": "absci" },
+        { "name": "Owkin", "board": "owkin" },
+        { "name": "Cradle", "board": "cradlebio" },
+        { "name": "Chai Discovery", "board": "chaidiscovery" },
+        { "name": "Latent Labs", "board": "latentlabs" }
+      ]
+    },
+
+    "adzuna": {
+      "enabled": true,
+      "_help": "Free key at https://developer.adzuna.com - put appId and appKey in config.local.json. Skipped until both are set.",
+      "appId": "",
+      "appKey": "",
+      "countries": ["us", "ca", "gb", "ie", "de", "fr", "nl", "be", "ch", "es", "it", "pl", "at", "au", "nz", "in", "sg"],
+      "terms": [
+        "pharmaceutical validation", "GMP quality assurance", "pharmaceutical quality control",
+        "commissioning qualification CQV", "computer system validation CSV", "CQV engineer", "pharmaceutical AI", "machine learning pharmaceutical", "pharmaceutical project manager", "pharmaceutical process engineer"
+      ],
+      "maxDaysOld": 14,
+      "pages": 1
+    },
+
+    "usajobs": {
+      "enabled": true,
+      "_help": "Free key at https://developer.usajobs.gov - put apiKey and the email you registered with in config.local.json. Skipped until both are set.",
+      "apiKey": "",
+      "email": "",
+      "terms": ["validation", "quality assurance", "quality control", "consumer safety officer", "project manager pharmaceutical"]
+    },
+
+    "arbeitnow": {
+      "enabled": true,
+      "_help": "Free public job board API (mostly Germany / EU). Jobs are kept only when they mention pharma/biotech/GMP.",
+      "pages": 3
+    },
+
+    "rss": {
+      "enabled": true,
+      "_help": "Any RSS or Atom job feed. trusted=true keeps every matching-title job without the pharma keyword check.",
+      "feeds": []
+    },
+
+    "email": {
+      "enabled": true,
+      "_help": "Save LinkedIn / Indeed / Glassdoor / Bayt job-alert emails as .eml files into the inbox folder.",
+      "inboxDir": "inbox"
+    }
+  }
+}

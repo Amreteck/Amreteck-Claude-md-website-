@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amreteck Job Bank</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">A</span>
+      <div>
+        <h1>Amreteck Job Bank</h1>
+        <p>Pharma &amp; med-device engineering, validation, quality, QA, QC and project jobs</p>
+      </div>
+    </div>
+    <div class="actions">
+      <span id="collectStatus" class="muted"></span>
+      <button id="refreshBtn" class="btn">Refresh now</button>
+      <button id="addBtn" class="btn">Add job</button>
+      <button id="bmBtn" class="btn">Bookmark button</button>
+      <button id="exportBtn" class="btn btn-accent">Export to Excel</button>
+    </div>
+  </header>
+
+  <section class="stats" id="stats" aria-label="Summary"></section>
+
+  <section class="filters" aria-label="Filters">
+    <input id="q" type="search" placeholder="Search title, company, location, notes…" />
+    <select id="category"><option value="">All categories</option></select>
+    <select id="region"><option value="">All regions</option></select>
+    <select id="country"><option value="">All countries</option></select>
+    <select id="status"><option value="">All statuses</option></select>
+    <select id="source"><option value="">All sources</option></select>
+    <select id="days">
+      <option value="">Any time</option>
+      <option value="1">Last 24 hours</option>
+      <option value="7">Last 7 days</option>
+      <option value="14">Last 14 days</option>
+      <option value="30">Last 30 days</option>
+    </select>
+    <select id="sort">
+      <option value="posted">Newest posted</option>
+      <option value="found">Newest found</option>
+      <option value="company">Company</option>
+      <option value="title">Title</option>
+    </select>
+    <label class="check"><input id="target" type="checkbox" /> Target companies</label>
+    <label class="check"><input id="newOnly" type="checkbox" /> New since last visit</label>
+    <label class="check"><input id="showInactive" type="checkbox" /> Include closed</label>
+    <button id="clearBtn" class="btn btn-link">Clear</button>
+  </section>
+
+  <main>
+    <p id="resultCount" class="muted"></p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Posted</th><th>Job</th><th>Company</th><th>Location</th><th>Category</th><th>Status</th><th>Notes</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="pager">
+      <button id="prevBtn" class="btn">Previous</button>
+      <span id="pageInfo" class="muted"></span>
+      <button id="nextBtn" class="btn">Next</button>
+    </div>
+  </main>
+
+  <dialog id="addDialog">
+    <form id="addForm" method="dialog">
+      <h2>Add a job</h2>
+      <p class="muted">For jobs you find on LinkedIn, Indeed, Bayt, BDJobs or anywhere else.</p>
+      <label>Link to posting <input name="url" type="url" placeholder="https://www.linkedin.com/jobs/view/…" /></label>
+      <label>Job title * <input name="title" required /></label>
+      <label>Company <input name="company" /></label>
+      <label>Location <input name="location" placeholder="City, Country" /></label>
+      <label>Category <select name="category" id="addCategory"><option value="">Detect from title</option></select></label>
+      <label>Notes <textarea name="notes" rows="3"></textarea></label>
+      <p id="addError" class="error"></p>
+      <div class="dialog-actions">
+        <button type="button" id="addCancel" class="btn">Cancel</button>
+        <button type="submit" class="btn btn-accent">Save job</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="bmDialog">
+    <h2>"Add to Job Bank" bookmark button</h2>
+    <p>Save jobs from LinkedIn, Indeed or any job site with one click.</p>
+    <p class="bm-wrap"><a id="bmLink" class="bm-link" href="#">+ Add to Job Bank</a></p>
+    <ol class="bm-steps">
+      <li>Show your browser's bookmarks bar: press <b>Ctrl + Shift + B</b> (Chrome / Edge).</li>
+      <li><b>Drag</b> the gold button above onto the bookmarks bar.</li>
+      <li>Open a job on LinkedIn or Indeed, then click <b>+ Add to Job Bank</b> in your bookmarks bar.</li>
+      <li>A small window opens with the title, company, location and link filled in. Check them and click <b>Save</b>.</li>
+    </ol>
+    <p class="muted">The Job Bank must be running (<code>npm start</code>) for the window to open. If your browser blocks the pop-up, allow pop-ups for that site.
+      The button only reads the job page you are looking at, when you click it.</p>
+    <div class="dialog-actions"><button id="bmClose" class="btn">Close</button></div>
+  </dialog>
+
+  <dialog id="logDialog">
+    <h2>Collection log</h2>
+    <pre id="logText"></pre>
+    <div class="dialog-actions"><button id="logClose" class="btn">Close</button></div>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>

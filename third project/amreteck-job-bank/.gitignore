@@ -1,0 +1,9 @@
+node_modules/
+amreteck-job-bank.db
+amreteck-job-bank.db-*
+config.local.json
+logs/
+inbox/*
+!inbox/README.txt
+Amreteck Job Bank*.xlsx
+site-repos/

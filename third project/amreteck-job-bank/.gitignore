@@ -6,3 +6,4 @@ logs/
 inbox/*
 !inbox/README.txt
 Amreteck Job Bank*.xlsx
+site-repos/

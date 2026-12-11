@@ -24,7 +24,7 @@ npm run collect      # collect jobs now (takes ~10 minutes the first time)
 npm start            # open http://localhost:4321
 ```
 
-Collect every morning automatically (Windows Task Scheduler, 7:00 AM):
+Collect every morning automatically and update the live websites (Windows Task Scheduler, 7:00 AM, runs `npm run daily`):
 
 ```powershell
 .\scripts\install-schedule.ps1
@@ -95,13 +95,22 @@ The Job Bank must be running (`npm start`). The button reads only the job page y
 
 Both websites (`amreteck/` and `ai-implementation/`) have an **Amreteck Job Bank** tab (`job-bank.html`) that lists the open jobs with search and filters. It shows only public job details (title, company, location, category, posted date and link), never your statuses or notes.
 
-To update the listings on the websites:
+**The websites update themselves every morning.** The 7:00 AM task runs `npm run daily`, which:
 
-```powershell
-npm run publish-site
-```
+1. collects new jobs (`npm run collect`),
+2. rewrites `job-bank-data.js` in both website folders on this computer and in the `/amreteck/` section of the AI Implementation site (`npm run publish-site`),
+3. pushes those listing files to the GitHub repositories behind amreteck.com and aiimplementationbyamreteck.com (`npm run deploy-site`). GitHub Pages rebuilds the sites a few minutes later.
 
-This rewrites `job-bank-data.js` in both website folders and in the `/amreteck/` section of the AI Implementation site. Then upload the sites as usual (or commit and push, if they are published from GitHub). The website folders are set in `publish.siteFolders` in `config.json`.
+To update the websites now, run `npm run publish-site` and then `npm run deploy-site`.
+
+Notes:
+
+- Only the listings file is pushed. Changes to page designs or text are still published by hand.
+- The push uses the GitHub sign-in already set up on this computer, and only runs when the computer is on (or as soon as it wakes up).
+- Safety check: the live listings are not replaced if the new list has less than half as many jobs (`publish.minShareOfLiveJobs`), for example after a run where most sources failed. The log says so when this happens.
+- To stop updating the websites automatically, set `publish.autoDeploy` to `false` in `config.json`. Collection keeps running.
+- The website repositories are kept in `site-repos/` (not committed). Only the listings files are downloaded there, not the videos.
+- Results are in `logs/collect-YYYY-MM-DD.log` and `logs/scheduled.log`.
 
 ## Tuning what gets kept
 

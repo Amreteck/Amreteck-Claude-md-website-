@@ -5,7 +5,7 @@
 
   "publish": {
     "_help": "npm run publish-site writes the open jobs (no statuses or notes) to job-bank-data.js in these website folders.",
-    "siteFolders": ["../amreteck", "../ai-implementation"]
+    "siteFolders": ["../amreteck", "../ai-implementation", "../ai-implementation/amreteck"]
   },
 
   "deactivateAfterDays": 14,

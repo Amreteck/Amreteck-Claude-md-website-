@@ -98,7 +98,7 @@ To update the listings on the websites:
 npm run publish-site
 ```
 
-This rewrites `job-bank-data.js` in both website folders. Then upload the sites as usual (or commit and push, if they are published from GitHub). The website folders are set in `publish.siteFolders` in `config.json`.
+This rewrites `job-bank-data.js` in both website folders and in the `/amreteck/` section of the AI Implementation site. Then upload the sites as usual (or commit and push, if they are published from GitHub). The website folders are set in `publish.siteFolders` in `config.json`.
 
 ## Tuning what gets kept
 

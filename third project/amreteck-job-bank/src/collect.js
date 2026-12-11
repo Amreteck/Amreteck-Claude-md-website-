@@ -8,6 +8,7 @@ import { ROOT, loadConfig } from './config.js';
 import { openDb, upsertJob, deactivateStale, nowIso } from './db.js';
 import { classify } from './classify.js';
 import { seedCompanies, targetLookup } from './seed-companies.js';
+import { reclassify } from './reclassify.js';
 
 import * as workday from './sources/workday.js';
 import * as greenhouse from './sources/greenhouse.js';
@@ -58,6 +59,8 @@ export async function collect(only = []) {
     log(`  => ${name}: scanned ${raw.length}, matched ${kept}, new ${added}`);
     totals.fetched += raw.length; totals.kept += kept; totals.new += added;
   }
+  const resorted = reclassify(db, cfg);
+  if (resorted) log(`Re-sorted ${resorted} saved job(s) into updated categories`);
   const stale = deactivateStale(db, cfg.deactivateAfterDays || 14);
   const active = db.prepare('SELECT COUNT(*) AS n FROM jobs WHERE is_active = 1').get().n;
   log(`=== Done: scanned ${totals.fetched}, matched ${totals.kept}, new ${totals.new}, marked inactive ${stale}, active jobs ${active} ===`);

@@ -111,8 +111,10 @@ export function categorize(title, cfg, trusted = true) {
   return null;
 }
 
-export function isExcluded(title, cfg) {
-  return cfg.excludeTitleKeywords.some(k => hasKeyword(title, k));
+// Always-skipped titles, plus general IT titles unless the job is in the AI category.
+export function isExcluded(title, cfg, category) {
+  if (cfg.excludeTitleKeywords.some(k => hasKeyword(title, k))) return true;
+  return category !== 'AI' && (cfg.techExcludeKeywords || []).some(k => hasKeyword(title, k));
 }
 
 // General job boards: the title/company must name the industry, or the description must mention it twice.
@@ -160,10 +162,11 @@ export const stripHtml = s => String(s || '')
  * industryTrusted = the source is a pharma/med-device company, a target company, or an alert the user set up.
  */
 export function classify(raw, cfg, targetLookup) {
-  if (!raw.title || isExcluded(raw.title, cfg)) return null;
+  if (!raw.title) return null;
   const isTarget = targetLookup ? targetLookup(raw.company) : false;
   const trusted = !!raw.industryTrusted || isTarget;
   let category = categorize(raw.title, cfg, trusted);
+  if (isExcluded(raw.title, cfg, category)) return null;
   if (!category) {
     if (!raw.keepUncategorized) return null;
     category = 'Other';

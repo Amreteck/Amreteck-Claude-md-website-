@@ -9,7 +9,8 @@
     "collect": "node src/collect.js",
     "export": "node src/export.js",
     "seed": "node src/seed-companies.js",
-    "publish-site": "node src/publish-site.js"
+    "publish-site": "node src/publish-site.js",
+    "reclassify": "node src/reclassify.js"
   },
   "engines": {
     "node": ">=22.5"

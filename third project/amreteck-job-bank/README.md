@@ -4,7 +4,9 @@ A local database of job postings in **pharmaceuticals and medical devices** for:
 
 | Category | Examples |
 |---|---|
-| Validation | CQV, commissioning & qualification, CSV, cleaning / process validation |
+| CQV | Commissioning & qualification, C&Q, IQ/OQ/PQ, equipment / facility / utilities qualification |
+| Validation | CSV / CSA, cleaning, process, method and sterilization validation |
+| AI | AI, machine learning, data science, GenAI / LLM roles in pharma and med-device companies |
 | Quality / QA | Quality assurance, QMS, CAPA, deviations, batch release, supplier quality |
 | QC | Quality control, microbiology, analytical / stability labs |
 | Engineering | Process, manufacturing, automation, MES, MSAT, facilities engineers |
@@ -104,7 +106,8 @@ This rewrites `job-bank-data.js` in both website folders and in the `/amreteck/`
 
 Edit `config.json`:
 
-- `categories`: title keywords for each category.
+- `categories`: title keywords for each category. A job goes in the first category that matches, in the order listed. After editing, run `npm run reclassify` (collections also do this automatically).
+- `techExcludeKeywords`: general IT titles (software engineer, devops…) skipped unless the title is an AI job.
 - `genericTitleKeywords`: broad words (like "engineer", "quality") accepted only from pharma companies, target companies and your own alerts.
 - `excludeTitleKeywords`: titles to always skip (sales, software, nursing…).
 - `industryKeywords`: for general job boards, the job must mention one of these in its title/company, or twice in its description.

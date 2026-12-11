@@ -11,11 +11,20 @@
   "deactivateAfterDays": 14,
   "requestDelayMs": 1500,
 
+  "_categories": "A job goes in the first category whose keywords appear in its title, checked in this order.",
   "categories": {
+    "AI": [
+      "ai", "a.i.", "ai/ml", "artificial intelligence", "machine learning", "deep learning", "generative ai", "genai",
+      "llm", "large language model", "data scientist", "data science", "computer vision", "nlp", "ml engineer",
+      "mlops", "intelligent automation", "künstliche intelligenz", "ki"
+    ],
+    "CQV": [
+      "cqv", "c&q", "c & q", "commissioning", "qualification", "iq/oq/pq", "iq/oq", "equipment qualification",
+      "facility qualification", "utilities qualification", "qualifizierung", "inbetriebnahme"
+    ],
     "Validation": [
-      "validation", "validations", "cqv", "commissioning", "qualification", "csv",
-      "computer system validation", "computerized system", "iq/oq/pq", "c&q", "cleaning validation",
-      "process validation", "equipment qualification", "validierung", "qualifizierung"
+      "validation", "validations", "csv", "csa", "computer system validation", "computerized system",
+      "cleaning validation", "process validation", "method validation", "sterilization validation", "validierung"
     ],
     "QC": [
       "quality control", "qc", "microbiolog", "analytical chemist", "analytical scientist",
@@ -44,9 +53,12 @@
   "excludeTitleKeywords": [
     "sales representative", "sales rep", "account manager", "account executive", "territory manager",
     "medical science liaison", "marketing", "receptionist", "driver", "nurse", "physician", "pharmacist",
-    "software engineer", "data engineer", "frontend", "front-end", "backend", "full stack", "full-stack", "devops",
-    "cloud", "ai engineer", "machine learning", "talent acquisition", "recruiter",
-    "it helpdesk", "help desk", "intern", "internship", "werkstudent", "praktikum"
+    "talent acquisition", "recruiter", "it helpdesk", "help desk", "intern", "internship", "werkstudent", "praktikum"
+  ],
+
+  "_techExcludeKeywords": "General IT titles to skip, except when the title is an AI job (for example 'AI Software Engineer').",
+  "techExcludeKeywords": [
+    "software engineer", "data engineer", "frontend", "front-end", "backend", "full stack", "full-stack", "devops", "cloud"
   ],
 
   "industryKeywords": [
@@ -58,7 +70,7 @@
   "searchTerms": [
     "validation", "commissioning qualification", "quality assurance", "quality control",
     "quality engineer", "project manager", "project engineer", "process engineer",
-    "automation engineer", "MES"
+    "automation engineer", "MES", "artificial intelligence", "machine learning"
   ],
 
   "sources": {

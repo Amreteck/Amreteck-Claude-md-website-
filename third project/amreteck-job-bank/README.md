@@ -32,6 +32,14 @@ Collect every morning automatically and update the live websites (Windows Task S
 
 `.\scripts\install-schedule.ps1 -Time 6:30` changes the time; `-Remove` removes it.
 
+Start the app automatically, with no window, every time you sign in to Windows:
+
+```powershell
+.\scripts\install-app-startup.ps1
+```
+
+Then http://localhost:4321 is always available while you are signed in. `-Remove` turns this off. The app writes to `logs\server.log`.
+
 ## Where the jobs come from
 
 LinkedIn and Indeed do not allow automated collection (accounts get banned), so the Job Bank uses official feeds, plus your own job alerts for LinkedIn / Indeed.

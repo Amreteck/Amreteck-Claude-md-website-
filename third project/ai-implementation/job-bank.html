@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amreteck Job Bank | AI Implementation by Amreteck</title>
+  <meta name="description" content="Search open pharmaceutical and medical-device jobs in validation, CQV, quality assurance, quality control, engineering and project management.">
+  <meta property="og:title" content="Amreteck Job Bank | AI Implementation by Amreteck">
+  <meta property="og:description" content="Open pharma and med-device jobs in validation, quality, QA, QC, engineering and projects.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.aiimplementationbyamreteck.com/job-bank.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo" aria-label="AI Implementation by Amreteck home"><img src="logo.svg" alt="AI Implementation by Amreteck LLC" width="280" height="50"></a>
+      <nav aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="how-it-works.html">How It Works</a></li>
+          <li><a href="ai-agent.html">AI Agent</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="flyer.html">Business Development Flyer</a></li>
+          <li><a href="video.html">Service Video</a></li>
+          <li><a href="job-bank.html" class="active" aria-current="page">Amreteck Job Bank</a></li>
+          <li><a href="contact.html" class="btn btn-small">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Careers in Life Sciences</p>
+        <h1>Amreteck Job Bank</h1>
+        <p class="lead">Open pharmaceutical and medical-device jobs in validation, quality assurance, quality control, engineering and project management, collected from employer career sites and job boards.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="jb-filters" role="search">
+          <label class="sr-only" for="jb-q">Search jobs</label>
+          <input id="jb-q" type="search" placeholder="Search by title, company or location" autocomplete="off">
+          <label class="sr-only" for="jb-category">Category</label>
+          <select id="jb-category"></select>
+          <label class="sr-only" for="jb-region">Region</label>
+          <select id="jb-region"></select>
+          <label class="sr-only" for="jb-days">Posted</label>
+          <select id="jb-days">
+            <option value="">Any time</option>
+            <option value="7">Last 7 days</option>
+            <option value="14">Last 14 days</option>
+            <option value="30">Last 30 days</option>
+          </select>
+          <button type="button" id="jb-clear" class="jb-clear">Clear</button>
+        </div>
+        <p class="jb-summary"><strong id="jb-count"></strong> <span id="jb-updated"></span></p>
+        <ul id="jb-list" class="jb-list"></ul>
+        <p class="jb-more-wrap"><button type="button" id="jb-more" class="btn" hidden>Show more jobs</button></p>
+        <noscript><p class="jb-empty">Turn on JavaScript to see the job listings.</p></noscript>
+        <p class="jb-note">Each listing links to the original posting. Amreteck LLC is not the employer and does not take applications for these jobs: apply directly on the employer's or job board's site. Details may have changed since a listing was collected.</p>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container">
+        <h2>Ready to see where AI fits in your process?</h2>
+        <p>Pick one process that takes too long. We'll discuss a site visit and what a baseline review would cover.</p>
+        <a href="contact.html" class="btn">Book a Process Review</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="index.html" class="footer-logo" aria-label="AI Implementation by Amreteck home"><img src="logo-white.svg" alt="AI Implementation by Amreteck LLC" width="252" height="45"></a>
+      <div>
+        <p>&copy; 2026 AI Implementation by Amreteck LLC. All rights reserved.</p>
+        <p class="footer-contact"><a href="mailto:contact@aiimplementationbyamreteck.com">contact@aiimplementationbyamreteck.com</a> &middot; <a href="tel:+16789008537">(678) 900-8537</a> &middot; 7185 Spout Springs Rd, Flowery Branch, GA 30542</p>
+      </div>
+      <ul>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="how-it-works.html">How It Works</a></li>
+        <li><a href="ai-agent.html">AI Agent</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="flyer.html">Business Development Flyer</a></li>
+        <li><a href="video.html">Service Video</a></li>
+        <li><a href="job-bank.html">Amreteck Job Bank</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="job-bank-data.js"></script>
+  <script src="job-bank.js"></script>
+</body>
+</html>

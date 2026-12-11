@@ -88,6 +88,18 @@ The Job Bank must be running (`npm start`). The button reads only the job page y
 - Jobs not seen in any feed for 14 days are marked *closed* (kept, hidden unless you tick "Include closed").
 - **target** badge: the company is in one of your `Pharma & MedDevice Targets` spreadsheets (loaded automatically from the parent folder; reload with `npm run seed`).
 
+## Public "Amreteck Job Bank" page on the websites
+
+Both websites (`amreteck/` and `ai-implementation/`) have an **Amreteck Job Bank** tab (`job-bank.html`) that lists the open jobs with search and filters. It shows only public job details (title, company, location, category, posted date and link), never your statuses or notes.
+
+To update the listings on the websites:
+
+```powershell
+npm run publish-site
+```
+
+This rewrites `job-bank-data.js` in both website folders. Then upload the sites as usual (or commit and push, if they are published from GitHub). The website folders are set in `publish.siteFolders` in `config.json`.
+
 ## Tuning what gets kept
 
 Edit `config.json`:

@@ -412,3 +412,34 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 /* ===== Service video ===== */
 .service-video { display: block; width: 100%; max-width: 1000px; aspect-ratio: 16 / 9; margin: 0 auto; border-radius: var(--radius); box-shadow: var(--shadow); background: #0f2a44; }
 .video-note { text-align: center; margin-top: 1rem; color: var(--muted, #5b6b7f); font-size: .95rem; }
+
+/* ===== Amreteck Job Bank ===== */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
+.jb-filters { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1rem; }
+.jb-filters input, .jb-filters select { padding: .65rem .8rem; border: 1px solid var(--border); border-radius: 8px; font: inherit; background: #fff; color: var(--text); }
+.jb-filters input { flex: 1 1 280px; }
+.jb-clear { background: none; border: none; color: var(--navy-light); text-decoration: underline; cursor: pointer; font: inherit; }
+.jb-summary { color: var(--muted); margin-bottom: 1rem; }
+.jb-summary strong { color: var(--navy); margin-right: .5rem; }
+.jb-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+.jb-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .3rem; }
+.jb-card h3 { font-size: 1.05rem; margin: 0; line-height: 1.35; }
+.jb-card h3 a { color: var(--navy); text-decoration: none; }
+.jb-card h3 a:hover { text-decoration: underline; }
+.jb-company { font-weight: 600; color: var(--text); margin: 0; }
+.jb-meta { color: var(--muted); font-size: .92rem; margin: 0; }
+.jb-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: auto; padding-top: .6rem; font-size: .85rem; }
+.jb-tag { background: var(--bg-alt); color: var(--navy); border-radius: 999px; padding: .15rem .65rem; font-weight: 600; }
+.jb-date { color: var(--muted); }
+.jb-view { margin-left: auto; font-weight: 600; color: var(--navy-light); }
+.jb-empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 2rem; }
+.jb-more-wrap { text-align: center; margin-top: 1.5rem; }
+.jb-note { margin-top: 2rem; font-size: .9rem; color: var(--muted); text-align: center; }
+
+/* ===== Navigation: keep tab labels on one line; wrap the menu below the logo on narrower screens ===== */
+.nav-links a { white-space: nowrap; font-size: 0.95rem; }
+@media (max-width: 1360px) { .nav-links { gap: 1.1rem; } }
+@media (max-width: 1180px) {
+  .nav { height: auto; flex-wrap: wrap; padding-top: 0.75rem; padding-bottom: 0.75rem; gap: 0.5rem; }
+  .nav-links { flex-wrap: wrap; row-gap: 0.5rem; }
+}

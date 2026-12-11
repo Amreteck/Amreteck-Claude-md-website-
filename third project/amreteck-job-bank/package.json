@@ -8,7 +8,8 @@
     "start": "node src/server.js",
     "collect": "node src/collect.js",
     "export": "node src/export.js",
-    "seed": "node src/seed-companies.js"
+    "seed": "node src/seed-companies.js",
+    "publish-site": "node src/publish-site.js"
   },
   "engines": {
     "node": ">=22.5"

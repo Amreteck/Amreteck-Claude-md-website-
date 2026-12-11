@@ -3,6 +3,11 @@
 
   "server": { "host": "127.0.0.1", "port": 4321 },
 
+  "publish": {
+    "_help": "npm run publish-site writes the open jobs (no statuses or notes) to job-bank-data.js in these website folders.",
+    "siteFolders": ["../amreteck", "../ai-implementation"]
+  },
+
   "deactivateAfterDays": 14,
   "requestDelayMs": 1500,
 

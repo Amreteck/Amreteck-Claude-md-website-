@@ -1,7 +1,8 @@
 // Amreteck Job Bank collector: pulls postings from every enabled source, keeps the pharma / med-device
 // engineering, validation, quality, QA, QC and project roles, and saves them to amreteck-job-bank.db.
-// Run: npm run collect            (all sources)
+// Run: npm run collect            (all sources, then update the websites if the job list changed)
 //      npm run collect -- email   (only the named sources)
+//      npm run collect -- --local (do not update the websites)
 import { mkdirSync, appendFileSync } from 'node:fs';
 import path from 'node:path';
 import { ROOT, loadConfig } from './config.js';
@@ -9,6 +10,7 @@ import { openDb, upsertJob, deactivateStale, nowIso } from './db.js';
 import { classify } from './classify.js';
 import { seedCompanies, targetLookup } from './seed-companies.js';
 import { reclassify } from './reclassify.js';
+import { updateWebsites } from './update-websites.js';
 
 import * as workday from './sources/workday.js';
 import * as greenhouse from './sources/greenhouse.js';
@@ -69,6 +71,12 @@ export async function collect(only = []) {
   return totals;
 }
 
+// Run directly (npm run collect, or the page's "Refresh now" button), a collection also updates the live
+// websites when the job list changed. Add --local to only update this computer.
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(ROOT, 'src', 'collect.js')) {
-  collect(process.argv.slice(2)).catch(e => { console.error(e); process.exit(1); });
+  const args = process.argv.slice(2);
+  const local = args.includes('--local');
+  collect(args.filter(a => a !== '--local'))
+    .then(() => { if (!local) updateWebsites(); })
+    .catch(e => { console.error(e); process.exit(1); });
 }

@@ -85,7 +85,7 @@ The Job Bank must be running (`npm start`). The button reads only the job page y
 
 - **Search and filters**: category, region, country, status, source, posted date, target companies only, new since your last visit.
 - **Status** per job: New, Saved, Applied, Interviewing, Offer, Rejected, Not interested. **Notes** save as you type.
-- **Refresh now** runs a collection and shows its log.
+- **Refresh now** runs a collection and shows its log, then updates the websites if the job list changed.
 - **Add job** saves a posting you found yourself (paste the LinkedIn / Indeed link).
 - **Export to Excel** downloads the jobs matching your current filters, one sheet per category.
 - Jobs not seen in any feed for 14 days are marked *closed* (kept, hidden unless you tick "Include closed").
@@ -95,13 +95,17 @@ The Job Bank must be running (`npm start`). The button reads only the job page y
 
 Both websites (`amreteck/` and `ai-implementation/`) have an **Amreteck Job Bank** tab (`job-bank.html`) that lists the open jobs with search and filters. It shows only public job details (title, company, location, category, posted date and link), never your statuses or notes.
 
-**The websites update themselves every morning.** The 7:00 AM task runs `npm run daily`, which:
+**The websites update themselves whenever the job list changes.** This happens after:
 
-1. collects new jobs (`npm run collect`),
-2. rewrites `job-bank-data.js` in both website folders on this computer and in the `/amreteck/` section of the AI Implementation site (`npm run publish-site`),
-3. pushes those listing files to the GitHub repositories behind amreteck.com and aiimplementationbyamreteck.com (`npm run deploy-site`). GitHub Pages rebuilds the sites a few minutes later.
+- every collection: the 7:00 AM task (`npm run daily`), `npm run collect`, and the app's **Refresh now** button;
+- adding, deleting or re-categorising a job in the app (2 minutes after your last such change, so several edits become one update).
 
-To update the websites now, run `npm run publish-site` and then `npm run deploy-site`.
+Each update (`npm run update-websites`):
+
+1. rewrites `job-bank-data.js` in both website folders on this computer and in the `/amreteck/` section of the AI Implementation site, but only if the list of published jobs changed (`npm run publish-site` always rewrites),
+2. pushes those listing files to the GitHub repositories behind amreteck.com and aiimplementationbyamreteck.com (`npm run deploy-site`). GitHub Pages rebuilds the sites a few minutes later. If nothing changed, nothing is pushed.
+
+To update the websites now, run `npm run update-websites`. To collect without touching the websites, run `npm run collect -- --local`. Status and notes changes are never published, so they don't trigger an update.
 
 Notes:
 

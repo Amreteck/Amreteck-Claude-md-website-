@@ -21,6 +21,21 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; ch
 
 let collectRun = { running: false, startedAt: null, finishedAt: null, exitCode: null, output: '' };
 
+// After a job is added, deleted or moved to another category here, update the live websites once the
+// changes stop for a couple of minutes (several quick edits become one push). Collections update the
+// websites themselves (collect.js). Nothing is pushed if the published list did not change.
+const WEBSITE_DELAY_MS = 2 * 60 * 1000;
+let websiteTimer = null;
+const scheduleWebsiteUpdate = () => {
+  if (cfg.publish?.autoDeploy === false) return;
+  clearTimeout(websiteTimer);
+  websiteTimer = setTimeout(() => {
+    websiteTimer = null;
+    spawn(process.execPath, [path.join(ROOT, 'src', 'update-websites.js')], { cwd: ROOT, stdio: 'ignore' })
+      .on('error', e => console.error('Website update failed to start:', e.message));
+  }, WEBSITE_DELAY_MS);
+};
+
 const send = (res, code, body, type = 'application/json; charset=utf-8') => {
   res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' });
   res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
@@ -103,11 +118,12 @@ async function api(req, res, url) {
       db.prepare('UPDATE jobs SET status = ? WHERE id = ?').run(b.status, job.id);
     }
     if (b.notes !== undefined) db.prepare('UPDATE jobs SET notes = ? WHERE id = ?').run(String(b.notes).slice(0, 4000), job.id);
-    if (b.category !== undefined) db.prepare('UPDATE jobs SET category = ? WHERE id = ?').run(String(b.category).slice(0, 40), job.id);
+    if (b.category !== undefined) { db.prepare('UPDATE jobs SET category = ? WHERE id = ?').run(String(b.category).slice(0, 40), job.id); scheduleWebsiteUpdate(); }
     return send(res, 200, db.prepare('SELECT * FROM jobs WHERE id = ?').get(job.id));
   }
   if (m && req.method === 'DELETE') {
     const r = db.prepare("DELETE FROM jobs WHERE id = ? AND source = 'manual'").run(Number(m[1]));
+    if (r.changes) scheduleWebsiteUpdate();
     return send(res, r.changes ? 200 : 400, r.changes ? { ok: true } : { error: 'Only jobs you added by hand can be deleted; set others to "Not interested".' });
   }
 
@@ -138,6 +154,7 @@ async function api(req, res, url) {
       is_target_company: targetLookup(db)(b.company),
     };
     const result = upsertJob(db, job);
+    scheduleWebsiteUpdate();
     return send(res, result === 'new' ? 201 : 200, { result });
   }
 

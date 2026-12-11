@@ -89,6 +89,16 @@
         "8006"
       ],
       "port": 8006
+    },
+    {
+      "name": "validation-tracker-site",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "C:\\Users\\chow7\\OneDrive\\Desktop\\AI Training Claude\\third project\\.claude\\serve.js",
+        "C:\\Users\\chow7\\OneDrive\\Desktop\\AI Training Claude\\validation-tracker-site",
+        "8017"
+      ],
+      "port": 8017
     }
   ]
 }

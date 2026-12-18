@@ -20,9 +20,10 @@ $Root = Split-Path -Parent $PSScriptRoot
 $Node = (Get-Command node -ErrorAction Stop).Source
 $Collect = Join-Path $Root "src\daily.js"
 
-# Run hidden through cmd so output is appended to logs\scheduled.log as well as the daily collect log.
-$Action = New-ScheduledTaskAction -Execute "cmd.exe" `
-  -Argument "/c `"`"$Node`" `"$Collect`" >> `"$Root\logs\scheduled.log`" 2>&1`"" `
+# Run with no window (conhost --headless), so it cannot be closed by accident; output is appended to
+# logs\scheduled.log as well as the daily collect log.
+$Action = New-ScheduledTaskAction -Execute "conhost.exe" `
+  -Argument "--headless cmd.exe /c `"`"$Node`" `"$Collect`" >> `"$Root\logs\scheduled.log`" 2>&1`"" `
   -WorkingDirectory $Root
 $Trigger = New-ScheduledTaskTrigger -Daily -At $Time
 # StartWhenAvailable: if the PC was off/asleep at that time, run as soon as it is back.
